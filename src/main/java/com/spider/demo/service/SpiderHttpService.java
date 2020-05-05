@@ -1,0 +1,33 @@
+package com.spider.demo.service;
+
+import com.spider.demo.bean.SpiderResponse;
+import com.spider.demo.exception.CustomException;
+import org.springframework.http.HttpMethod;
+
+import java.util.Map;
+
+/**
+ * Program Name: web-spider
+ * <p>
+ * Description:
+ * <p>
+ * Created by zengshangxing on 2019/12/5
+ *
+ * @author zengshangxing
+ * @version 1.0
+ */
+public interface SpiderHttpService {
+
+    /**
+     * 请求url 获取内容
+     *
+     * @param method http 方法
+     * @param url    http地址
+     * @param data   参数
+     * @param refer  是否加入refer
+     * @return 返回内容
+     * @throws CustomException 可能出现的异常
+     */
+    SpiderResponse request(HttpMethod method, String url, Map<String, String> data, String refer) throws CustomException;
+
+}
