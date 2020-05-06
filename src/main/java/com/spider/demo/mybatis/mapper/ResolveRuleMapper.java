@@ -1,0 +1,16 @@
+package com.spider.demo.mybatis.mapper;
+
+import com.spider.demo.mybatis.entity.ResolveRule;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+
+/**
+ * <p>
+ *  Mapper 接口
+ * </p>
+ *
+ * @author 编程是一种艺术,code by zeng shang xing
+ * @since 2020-05-06
+ */
+public interface ResolveRuleMapper extends BaseMapper<ResolveRule> {
+
+}
