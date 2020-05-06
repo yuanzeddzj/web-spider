@@ -22,11 +22,6 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
     @Autowired
     SpiderTaskModelService taskModelService;
 
-    @Autowired
-    SpiderRequestConfigService requestConfigService;
-
-    @Autowired
-    SpiderResolveRuleService resolveRuleService;
 
     @Autowired
     SpiderTaskService taskService;
