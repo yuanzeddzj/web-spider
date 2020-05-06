@@ -4,11 +4,12 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
-import java.io.Serializable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.experimental.Accessors;
+
+import java.io.Serializable;
 
 /**
  * <p>
@@ -16,13 +17,13 @@ import lombok.experimental.Accessors;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-05
+ * @since 2020-05-06
  */
 @Data
 @ToString
 public class AppContextDTO implements Serializable {
 
-    private static final long serialVersionUID = 1797069197101258409L;
+    private static final long serialVersionUID = 1L;
 
     private Integer id;
 
@@ -39,7 +40,7 @@ public class AppContextDTO implements Serializable {
     /**
      * 是否启用 1启用
      */
-    private Boolean enable;
+    private Integer enable;
 
     /**
      * 是否开启代理  0不开启  1从多个中选择一个  2启用代理池
@@ -81,8 +82,14 @@ public class AppContextDTO implements Serializable {
      */
     private Integer decodeType;
 
+    /**
+     * 创建时间
+     */
     private Integer createTime;
 
+    /**
+     * 修改时间
+     */
     private Integer modifyTime;
 
 }

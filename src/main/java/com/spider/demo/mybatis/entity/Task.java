@@ -30,7 +30,6 @@ public class Task implements Serializable {
     /**
      * 任务模型id
      */
-    @TableField("taskModelId")
     private Integer taskModelId;
 
     /**

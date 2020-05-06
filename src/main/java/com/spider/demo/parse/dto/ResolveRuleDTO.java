@@ -4,11 +4,12 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
-import java.io.Serializable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.experimental.Accessors;
+
+import java.io.Serializable;
 
 /**
  * <p>
@@ -16,7 +17,7 @@ import lombok.experimental.Accessors;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-05
+ * @since 2020-05-06
  */
 @Data
 @ToString
@@ -52,7 +53,7 @@ public class ResolveRuleDTO implements Serializable {
     private String attrKey;
 
     /**
-     * 1是 2否 爬取值为url，直接递归子任务
+     * 当值为url时，是否直接请求 1是 2否
      */
     private Integer urlDirectRequest;
 
@@ -62,12 +63,18 @@ public class ResolveRuleDTO implements Serializable {
     private Integer bindRequest;
 
     /**
-     * 1是 2否 如果是文件直接下载
+     * 当值为file url时，是否直接下载  1是 2否
      */
     private Integer fileDirectDownload;
 
+    /**
+     * 创建时间
+     */
     private Integer createTime;
 
+    /**
+     * 修改时间
+     */
     private Integer modifyTime;
 
 }

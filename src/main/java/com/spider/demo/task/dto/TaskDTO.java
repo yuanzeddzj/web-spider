@@ -1,22 +1,23 @@
 package com.spider.demo.task.dto;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
-import com.baomidou.mybatisplus.annotation.TableName;
-import java.io.Serializable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.experimental.Accessors;
 
+import java.io.Serializable;
+
 /**
  * <p>
- *
+ * 
  * </p>
  *
- * @author 编程是一种艺术, code by zeng shang xing
- * @since 2020-05-05
+ * @author 编程是一种艺术,code by zeng shang xing
+ * @since 2020-05-06
  */
 @Data
 @ToString
@@ -31,9 +32,8 @@ public class TaskDTO implements Serializable {
      */
     private Integer taskModelId;
 
-
     /**
-     * 父任务id
+     * 如果是子任务，则具有父任务id
      */
     private Integer parentId;
 
@@ -56,6 +56,11 @@ public class TaskDTO implements Serializable {
      * 任务状态 -2人工停止 -1失败 0未开始  1完成
      */
     private Integer status;
+
+    /**
+     * 当前深度
+     */
+    private Integer depth;
 
     /**
      * 消息 json
@@ -82,7 +87,9 @@ public class TaskDTO implements Serializable {
      */
     private String resolveValue;
 
-
+    /**
+     * 任务开始时间
+     */
     private Integer startTime;
 
     /**
