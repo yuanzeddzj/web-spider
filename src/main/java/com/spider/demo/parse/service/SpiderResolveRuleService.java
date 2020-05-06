@@ -14,7 +14,7 @@ import java.util.List;
  * @author 编程是一种艺术,code by zengshangxing
  * @since 2020-05-05
  */
-public interface SpiderParseRuleService extends IService<ResolverRule> {
+public interface SpiderResolveRuleService extends IService<ResolverRule> {
     /**
      * 根据参数查询 ResolverRuleDTO
      *

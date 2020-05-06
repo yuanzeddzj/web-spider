@@ -2,12 +2,10 @@ package com.spider.demo.parse.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.spider.demo.exception.CustomException;
-import com.spider.demo.mybatis.entity.AppContext;
 import com.spider.demo.mybatis.entity.ResolverRule;
 import com.spider.demo.mybatis.mapper.ParseRuleMapper;
 import com.spider.demo.parse.dto.ResolverRuleDTO;
-import com.spider.demo.parse.service.SpiderParseRuleService;
-import com.spider.demo.request.dto.AppContextDTO;
+import com.spider.demo.parse.service.SpiderResolveRuleService;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -21,8 +19,8 @@ import org.springframework.stereotype.Service;
  * @since 2020-05-05
  */
 @Service
-public class SpiderParseRuleServiceImpl extends ServiceImpl<ParseRuleMapper, ResolverRule> implements
-        SpiderParseRuleService {
+public class SpiderResolveRuleServiceImpl extends ServiceImpl<ParseRuleMapper, ResolverRule> implements
+        SpiderResolveRuleService {
 
     /**
      * 根据参数查询 ResolverRuleDTO

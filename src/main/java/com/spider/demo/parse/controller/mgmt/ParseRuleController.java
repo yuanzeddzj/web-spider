@@ -4,10 +4,8 @@ package com.spider.demo.parse.controller.mgmt;
 import com.spider.demo.bean.SpiderResponse;
 import com.spider.demo.exception.CustomException;
 import com.spider.demo.parse.dto.ResolverRuleDTO;
-import com.spider.demo.parse.service.SpiderParseRuleService;
+import com.spider.demo.parse.service.SpiderResolveRuleService;
 import com.spider.demo.util.ResponseUtil;
-import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,9 +26,9 @@ import org.springframework.web.bind.annotation.RestController;
 public class ParseRuleController {
 
     final
-    SpiderParseRuleService parseRuleService;
+    SpiderResolveRuleService parseRuleService;
 
-    public ParseRuleController(SpiderParseRuleService parseRuleService) {
+    public ParseRuleController(SpiderResolveRuleService parseRuleService) {
         this.parseRuleService = parseRuleService;
     }
 
