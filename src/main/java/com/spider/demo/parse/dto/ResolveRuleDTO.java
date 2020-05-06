@@ -1,14 +1,13 @@
-package com.spider.demo.mybatis.entity;
+package com.spider.demo.parse.dto;
 
-import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
-import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.TableLogic;
-import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.ToString;
 import lombok.experimental.Accessors;
 
 /**
@@ -20,14 +19,11 @@ import lombok.experimental.Accessors;
  * @since 2020-05-05
  */
 @Data
-@EqualsAndHashCode(callSuper = false)
-@Accessors(chain = true)
-@TableName("resolve_rule")
-public class ResolverRule implements Serializable {
+@ToString
+public class ResolveRuleDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
     /**
@@ -73,12 +69,5 @@ public class ResolverRule implements Serializable {
     private Integer createTime;
 
     private Integer modifyTime;
-
-    /**
-     * 逻辑删除标志 1删除 
-     */
-    @TableLogic
-    private Integer del;
-
 
 }

@@ -7,7 +7,7 @@ import com.spider.demo.exception.CustomException;
 import com.spider.demo.mybatis.entity.RequestConfig;
 import com.spider.demo.request.dto.RequestConfigDTO;
 import com.spider.demo.util.URLUtil;
-import com.spider.demo.mybatis.mapper.RequestContextMapper;
+import com.spider.demo.mybatis.mapper.RequestConfigMapper;
 import com.spider.demo.request.service.SpiderRequestConfigService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
  * @since 2020-05-04
  */
 @Service
-public class SpiderRequestConfigServiceImpl extends ServiceImpl<RequestContextMapper, RequestConfig> implements
+public class SpiderRequestConfigServiceImpl extends ServiceImpl<RequestConfigMapper, RequestConfig> implements
         SpiderRequestConfigService {
     private final AntPathMatcher path = new AntPathMatcher();
 

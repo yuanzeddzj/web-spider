@@ -2,9 +2,9 @@ package com.spider.demo.parse.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.spider.demo.exception.CustomException;
-import com.spider.demo.mybatis.entity.ResolverRule;
-import com.spider.demo.mybatis.mapper.ParseRuleMapper;
-import com.spider.demo.parse.dto.ResolverRuleDTO;
+import com.spider.demo.mybatis.entity.ResolveRule;
+import com.spider.demo.mybatis.mapper.ResolveRuleMapper;
+import com.spider.demo.parse.dto.ResolveRuleDTO;
 import com.spider.demo.parse.service.SpiderResolveRuleService;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
@@ -19,18 +19,18 @@ import org.springframework.stereotype.Service;
  * @since 2020-05-05
  */
 @Service
-public class SpiderResolveRuleServiceImpl extends ServiceImpl<ParseRuleMapper, ResolverRule> implements
+public class SpiderResolveRuleServiceImpl extends ServiceImpl<ResolveRuleMapper, ResolveRule> implements
         SpiderResolveRuleService {
 
     /**
-     * 根据参数查询 ResolverRuleDTO
+     * 根据参数查询 ResolveRuleDTO
      *
-     * @param resolverRuleDTO 查询参数
+     * @param resolveRuleDTO 查询参数
      * @return 列表
      * @throws CustomException 异常信息
      */
     @Override
-    public List<ResolverRuleDTO> list(ResolverRuleDTO resolverRuleDTO) throws CustomException {
+    public List<ResolveRuleDTO> list(ResolveRuleDTO resolveRuleDTO) throws CustomException {
         return null;
     }
 
@@ -48,32 +48,32 @@ public class SpiderResolveRuleServiceImpl extends ServiceImpl<ParseRuleMapper, R
     /**
      * 通过dto更新
      *
-     * @param resolverRuleDTO 实体数据
+     * @param resolveRuleDTO 实体数据
      * @throws CustomException 异常信息
      */
     @Override
-    public void update(ResolverRuleDTO resolverRuleDTO) throws CustomException {
-        this.updateById(convert(resolverRuleDTO));
+    public void update(ResolveRuleDTO resolveRuleDTO) throws CustomException {
+        this.updateById(convert(resolveRuleDTO));
     }
 
     /**
      * 添加实体
      *
-     * @param resolverRuleDTO 实体数据
+     * @param resolveRuleDTO 实体数据
      * @return 主键
      * @throws CustomException 异常信息
      */
     @Override
-    public Integer add(ResolverRuleDTO resolverRuleDTO) throws CustomException {
-        ResolverRule resolverRule = new ResolverRule();
-        BeanUtils.copyProperties(resolverRuleDTO, resolverRule);
+    public Integer add(ResolveRuleDTO resolveRuleDTO) throws CustomException {
+        ResolveRule resolverRule = new ResolveRule();
+        BeanUtils.copyProperties(resolveRuleDTO, resolverRule);
         this.save(resolverRule);
         return resolverRule.getId();
     }
 
-    private ResolverRule convert(ResolverRuleDTO resolverRuleDTO) {
-        ResolverRule resolverRule = new ResolverRule();
-        BeanUtils.copyProperties(resolverRuleDTO, resolverRule);
+    private ResolveRule convert(ResolveRuleDTO resolveRuleDTO) {
+        ResolveRule resolverRule = new ResolveRule();
+        BeanUtils.copyProperties(resolveRuleDTO, resolverRule);
         return resolverRule;
     }
 

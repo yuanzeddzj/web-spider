@@ -3,7 +3,6 @@ package com.spider.demo.mybatis.entity;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
-import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableField;
 import java.io.Serializable;
@@ -17,7 +16,7 @@ import lombok.experimental.Accessors;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-05
+ * @since 2020-05-06
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -41,8 +40,9 @@ public class TaskModel implements Serializable {
     private String domainName;
 
     /**
-     * 任务状态 --  执行次数
+     * 累计执行次数
      */
+    @TableField("executeTimes")
     private Integer executeTimes;
 
     /**
@@ -51,7 +51,7 @@ public class TaskModel implements Serializable {
     private Integer enable;
 
     /**
-     * 任务类型 1定时任务 2立即任务
+     * 任务类型 1定时任务 2立即任务 3子任务
      */
     private Integer taskType;
 
@@ -60,13 +60,25 @@ public class TaskModel implements Serializable {
      */
     private String scheduleValue;
 
+    /**
+     * 子任务递归深度 最深
+     */
+    @TableField("childDepth")
+    private Integer childDepth;
+
+    /**
+     * 创建时间
+     */
     private Integer createTime;
 
     /**
-     * 任务完成时间
+     * 修改时间
      */
     private Integer modifyTime;
 
+    /**
+     * 逻辑删除
+     */
     @TableLogic
     private Integer del;
 

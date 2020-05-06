@@ -3,9 +3,7 @@ package com.spider.demo.mybatis.entity;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
-import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.TableLogic;
-import com.baomidou.mybatisplus.annotation.TableField;
 import java.io.Serializable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,7 +15,7 @@ import lombok.experimental.Accessors;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-05
+ * @since 2020-05-06
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -60,10 +58,19 @@ public class RequestConfig implements Serializable {
      */
     private Integer decodeType;
 
+    /**
+     * 创建时间
+     */
     private Integer createTime;
 
+    /**
+     * 修改时间
+     */
     private Integer modifyTime;
 
+    /**
+     * 逻辑删除标志 1删除
+     */
     @TableLogic
     private Integer del;
 

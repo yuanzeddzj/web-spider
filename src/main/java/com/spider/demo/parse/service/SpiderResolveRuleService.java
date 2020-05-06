@@ -2,8 +2,8 @@ package com.spider.demo.parse.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.spider.demo.exception.CustomException;
-import com.spider.demo.mybatis.entity.ResolverRule;
-import com.spider.demo.parse.dto.ResolverRuleDTO;
+import com.spider.demo.mybatis.entity.ResolveRule;
+import com.spider.demo.parse.dto.ResolveRuleDTO;
 import java.util.List;
 
 /**
@@ -14,15 +14,15 @@ import java.util.List;
  * @author 编程是一种艺术,code by zengshangxing
  * @since 2020-05-05
  */
-public interface SpiderResolveRuleService extends IService<ResolverRule> {
+public interface SpiderResolveRuleService extends IService<ResolveRule> {
     /**
-     * 根据参数查询 ResolverRuleDTO
+     * 根据参数查询 ResolveRuleDTO
      *
      * @param resolverRuleDTO 查询参数
      * @return 列表
      * @throws CustomException 异常信息
      */
-    List<ResolverRuleDTO> list(ResolverRuleDTO resolverRuleDTO) throws CustomException;
+    List<ResolveRuleDTO> list(ResolveRuleDTO resolverRuleDTO) throws CustomException;
 
     /**
      * 通过主键删除
@@ -33,12 +33,12 @@ public interface SpiderResolveRuleService extends IService<ResolverRule> {
     void delete(Integer id) throws CustomException;
 
     /**
-     * 通过dto更新 
+     * 通过dto更新
      *
      * @param resolverRuleDTO 实体数据
      * @throws CustomException 异常信息
      */
-    void update(ResolverRuleDTO resolverRuleDTO) throws CustomException;
+    void update(ResolveRuleDTO resolverRuleDTO) throws CustomException;
 
     /**
      * 添加实体
@@ -47,5 +47,5 @@ public interface SpiderResolveRuleService extends IService<ResolverRule> {
      * @throws CustomException 异常信息
      * @return 主键
      */
-    Integer add(ResolverRuleDTO resolverRuleDTO) throws CustomException;
+    Integer add(ResolveRuleDTO resolverRuleDTO) throws CustomException;
 }

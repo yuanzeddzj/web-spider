@@ -3,7 +3,7 @@ package com.spider.demo.parse.controller.mgmt;
 
 import com.spider.demo.bean.SpiderResponse;
 import com.spider.demo.exception.CustomException;
-import com.spider.demo.parse.dto.ResolverRuleDTO;
+import com.spider.demo.parse.dto.ResolveRuleDTO;
 import com.spider.demo.parse.service.SpiderResolveRuleService;
 import com.spider.demo.util.ResponseUtil;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,15 +33,15 @@ public class ParseRuleController {
     }
 
     /**
-     * 根据参数查询 ResolverRuleDTO
+     * 根据参数查询 ResolveRuleDTO
      *
-     * @param resolverRuleDTO 查询参数
+     * @param resolveRuleDTO 查询参数
      * @return 列表
      * @throws CustomException 异常信息
      */
     @GetMapping("/list")
-    SpiderResponse list(ResolverRuleDTO resolverRuleDTO) throws CustomException {
-        return ResponseUtil.okRes(parseRuleService.list(resolverRuleDTO));
+    SpiderResponse list(ResolveRuleDTO resolveRuleDTO) throws CustomException {
+        return ResponseUtil.okRes(parseRuleService.list(resolveRuleDTO));
     }
 
     /**
@@ -58,24 +58,24 @@ public class ParseRuleController {
     /**
      * 通过dto更新
      *
-     * @param resolverRuleDTO 实体数据
+     * @param resolveRuleDTO 实体数据
      * @throws CustomException 异常信息
      */
     @PostMapping("/update")
-    void update(@RequestBody ResolverRuleDTO resolverRuleDTO) throws CustomException {
-        parseRuleService.update(resolverRuleDTO);
+    void update(@RequestBody ResolveRuleDTO resolveRuleDTO) throws CustomException {
+        parseRuleService.update(resolveRuleDTO);
     }
 
     /**
      * 添加实体
      *
-     * @param resolverRuleDTO 实体数据
+     * @param resolveRuleDTO 实体数据
      * @return 主键
      * @throws CustomException 异常信息
      */
     @PostMapping("/add")
-    SpiderResponse add(@RequestBody ResolverRuleDTO resolverRuleDTO) throws CustomException {
-        return ResponseUtil.okRes(parseRuleService.add(resolverRuleDTO));
+    SpiderResponse add(@RequestBody ResolveRuleDTO resolveRuleDTO) throws CustomException {
+        return ResponseUtil.okRes(parseRuleService.add(resolveRuleDTO));
     }
 
 }

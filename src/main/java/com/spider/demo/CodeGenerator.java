@@ -26,9 +26,10 @@ public class CodeGenerator {
 
     public static void main(String[] args) {
         List<String> tables = new ArrayList<>();
-        tables.add("parse_rule");
+        tables.add("resolve_rule");
         tables.add("task_model");
-        tables.add("request_context");
+        tables.add("task");
+        tables.add("request_config");
         tables.add("app_context");
         tables.add("auth_value");
         generate(tables, "com.spider.demo.mybatis");
