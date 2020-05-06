@@ -1,4 +1,4 @@
-package com.spider.demo.controller.mgmt;
+package com.spider.demo.api.controller.mgmt;
 
 
 import org.springframework.web.bind.annotation.RequestMapping;

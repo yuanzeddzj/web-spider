@@ -1,14 +1,14 @@
-package com.spider.demo.service.impl;
+package com.spider.demo.api.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.spider.demo.dto.request.AppContextDTO;
+import com.spider.demo.api.dto.AppContextDTO;
 import com.spider.demo.enums.ExceptionEnum;
 import com.spider.demo.exception.CustomException;
 import com.spider.demo.util.URLUtil;
 import com.spider.demo.mybatis.entity.AppContext;
 import com.spider.demo.mybatis.mapper.AppContextMapper;
-import com.spider.demo.service.SpiderAppContextService;
+import com.spider.demo.api.service.SpiderAppContextService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 

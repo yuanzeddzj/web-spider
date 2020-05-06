@@ -1,7 +1,7 @@
 package com.spider.demo.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.spider.demo.mybatis.entity.ParseRule;
+import com.spider.demo.mybatis.entity.ResolverRule;
 import com.spider.demo.mybatis.mapper.ParseRuleMapper;
 import com.spider.demo.service.SpiderParseRuleService;
 import org.springframework.stereotype.Service;
@@ -15,6 +15,6 @@ import org.springframework.stereotype.Service;
  * @since 2020-05-05
  */
 @Service
-public class SpiderParseRuleServiceImpl extends ServiceImpl<ParseRuleMapper, ParseRule> implements SpiderParseRuleService {
+public class SpiderParseRuleServiceImpl extends ServiceImpl<ParseRuleMapper, ResolverRule> implements SpiderParseRuleService {
 
 }

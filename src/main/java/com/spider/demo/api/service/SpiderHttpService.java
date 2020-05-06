@@ -1,4 +1,4 @@
-package com.spider.demo.service;
+package com.spider.demo.api.service;
 
 import com.spider.demo.bean.SpiderResponse;
 import com.spider.demo.exception.CustomException;

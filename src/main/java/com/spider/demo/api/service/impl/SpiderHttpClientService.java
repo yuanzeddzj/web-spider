@@ -1,17 +1,17 @@
-package com.spider.demo.service.impl;
+package com.spider.demo.api.service.impl;
 
 import com.spider.demo.bean.SpiderResponse;
-import com.spider.demo.dto.request.AppContextDTO;
-import com.spider.demo.dto.request.RequestContextDTO;
+import com.spider.demo.api.dto.AppContextDTO;
+import com.spider.demo.api.dto.RequestContextDTO;
 import com.spider.demo.enums.ExceptionEnum;
 import com.spider.demo.exception.CustomException;
 import com.spider.demo.util.JsonUtil;
 import com.spider.demo.util.ResponseUtil;
 import com.spider.demo.enums.UserAgentEnum;
-import com.spider.demo.service.SpiderHttpService;
-import com.spider.demo.service.SpiderAppContextService;
-import com.spider.demo.service.SpiderRequestContextService;
-import com.spider.demo.util.HtmlUrlUtils;
+import com.spider.demo.api.service.SpiderHttpService;
+import com.spider.demo.api.service.SpiderAppContextService;
+import com.spider.demo.api.service.SpiderRequestContextService;
+import com.spider.demo.util.HtmlUrlUtil;
 import org.apache.http.HttpEntity;
 import org.apache.http.NameValuePair;
 import org.apache.http.client.entity.UrlEncodedFormEntity;
@@ -98,7 +98,7 @@ public class SpiderHttpClientService implements SpiderHttpService {
             for (Map.Entry<String, String> entry : data.entrySet()) {
                 parameters.add(new BasicNameValuePair(entry.getKey(), entry.getValue()));
             }
-            url = HtmlUrlUtils.cutGetUrlEndSplitChar(url);
+            url = HtmlUrlUtil.cutGetUrlEndSplitChar(url);
             try {
                 params = "?" + EntityUtils.toString(new UrlEncodedFormEntity(parameters, StandardCharsets.UTF_8));
 
@@ -138,7 +138,7 @@ public class SpiderHttpClientService implements SpiderHttpService {
         AppContextDTO appContextDTO = appContextService.getContextByUrl(url);
 
         // 从哪个位置跳转过来
-        if (!StringUtils.isEmpty(refer) && HtmlUrlUtils.isUrl(refer)) {
+        if (!StringUtils.isEmpty(refer) && HtmlUrlUtil.isUrl(refer)) {
             request.addHeader(HttpHeaders.REFERER, refer);
         }
 

@@ -1,4 +1,4 @@
-package com.spider.demo.dto.request;
+package com.spider.demo.api.dto;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;

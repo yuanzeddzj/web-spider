@@ -1,14 +1,14 @@
-package com.spider.demo.service.impl;
+package com.spider.demo.api.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.spider.demo.dto.request.RequestContextDTO;
+import com.spider.demo.api.dto.RequestContextDTO;
 import com.spider.demo.enums.ExceptionEnum;
 import com.spider.demo.exception.CustomException;
+import com.spider.demo.mybatis.entity.RequestConfig;
 import com.spider.demo.util.URLUtil;
-import com.spider.demo.mybatis.entity.RequestContext;
 import com.spider.demo.mybatis.mapper.RequestContextMapper;
-import com.spider.demo.service.SpiderRequestContextService;
+import com.spider.demo.api.service.SpiderRequestContextService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.AntPathMatcher;
@@ -25,17 +25,17 @@ import java.util.stream.Collectors;
  * @since 2020-05-04
  */
 @Service
-public class SpiderRequestContextServiceImpl extends ServiceImpl<RequestContextMapper, RequestContext> implements SpiderRequestContextService {
+public class SpiderRequestContextServiceImpl extends ServiceImpl<RequestContextMapper, RequestConfig> implements SpiderRequestContextService {
     private final AntPathMatcher path = new AntPathMatcher();
 
     @Override
     public List<RequestContextDTO> listRequestContexts(RequestContextDTO requestContextDTO) throws CustomException {
-        List<RequestContext> requestContextList = this.list(new QueryWrapper<RequestContext>()
+        List<RequestConfig> requestConfigList = this.list(new QueryWrapper<RequestConfig>()
                 .eq(requestContextDTO.getId() != null, "id", requestContextDTO.getId()));
 
-        return requestContextList.parallelStream().map(requestContext -> {
+        return requestConfigList.parallelStream().map(requestConfig -> {
             RequestContextDTO dto = new RequestContextDTO();
-            BeanUtils.copyProperties(requestContext, dto);
+            BeanUtils.copyProperties(requestConfig, dto);
             return dto;
         }).collect(Collectors.toList());
     }
@@ -52,15 +52,15 @@ public class SpiderRequestContextServiceImpl extends ServiceImpl<RequestContextM
 
     @Override
     public Integer addRequestContext(RequestContextDTO requestContextDTO) throws CustomException {
-        RequestContext requestContext = convert(requestContextDTO);
-        this.save(requestContext);
-        return requestContext.getId();
+        RequestConfig requestConfig = convert(requestContextDTO);
+        this.save(requestConfig);
+        return requestConfig.getId();
     }
 
-    private RequestContext convert(RequestContextDTO requestContextDTO) {
-        RequestContext requestContext = new RequestContext();
-        BeanUtils.copyProperties(requestContextDTO, requestContext);
-        return requestContext;
+    private RequestConfig convert(RequestContextDTO requestContextDTO) {
+        RequestConfig requestConfig = new RequestConfig();
+        BeanUtils.copyProperties(requestContextDTO, requestConfig);
+        return requestConfig;
     }
 
     /**
@@ -75,10 +75,10 @@ public class SpiderRequestContextServiceImpl extends ServiceImpl<RequestContextM
         // 获取host域名
         String host = URLUtil.getHost(requestUrl);
 
-        List<RequestContext> requestContexts = this.list(new QueryWrapper<RequestContext>()
+        List<RequestConfig> requestConfigs = this.list(new QueryWrapper<RequestConfig>()
                 .eq("domain_name", host));
 
-        for (RequestContext rc : requestContexts) {
+        for (RequestConfig rc : requestConfigs) {
             if (path.match(rc.getUrlPattern(), requestUrl)) {
                 RequestContextDTO dto = new RequestContextDTO();
                 BeanUtils.copyProperties(rc, dto);

@@ -1,11 +1,11 @@
-package com.spider.demo.service.impl;
+package com.spider.demo.api.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.spider.demo.dto.request.AuthValueDTO;
+import com.spider.demo.api.dto.AuthValueDTO;
 import com.spider.demo.exception.CustomException;
 import com.spider.demo.mybatis.entity.AuthValue;
 import com.spider.demo.mybatis.mapper.AuthValueMapper;
-import com.spider.demo.service.SpiderAuthValueService;
+import com.spider.demo.api.service.SpiderAuthValueService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 

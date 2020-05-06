@@ -27,7 +27,7 @@ public enum  ParseTypeEnum {
      */
     JSON_HTML("JSON_HTML");
 
-    private String value;
+    private final String value;
 
     ParseTypeEnum(String value){
         this.value = value;

@@ -12,7 +12,7 @@ import org.springframework.util.StringUtils;
  * @author zengshangxing
  * @version 1.0
  */
-public class HtmlUrlUtils {
+public class HtmlUrlUtil {
 
     public static String cutGetUrlEndSplitChar(String url){
         if(!StringUtils.isEmpty(url)){

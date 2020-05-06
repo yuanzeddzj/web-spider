@@ -1,6 +1,6 @@
 package com.spider.demo.mybatis.mapper;
 
-import com.spider.demo.mybatis.entity.ParseRule;
+import com.spider.demo.mybatis.entity.ResolverRule;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
@@ -11,6 +11,6 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * @author 编程是一种艺术,code by zeng shang xing
  * @since 2020-05-05
  */
-public interface ParseRuleMapper extends BaseMapper<ParseRule> {
+public interface ParseRuleMapper extends BaseMapper<ResolverRule> {
 
 }

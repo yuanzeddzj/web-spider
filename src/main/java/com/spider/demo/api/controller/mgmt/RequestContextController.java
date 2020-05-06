@@ -1,15 +1,21 @@
-package com.spider.demo.controller.mgmt;
+package com.spider.demo.api.controller.mgmt;
 
 
 import com.spider.demo.bean.SpiderResponse;
-import com.spider.demo.dto.request.RequestContextDTO;
+import com.spider.demo.api.dto.RequestContextDTO;
 import com.spider.demo.exception.CustomException;
+import com.spider.demo.api.service.SpiderRequestContextService;
 import com.spider.demo.util.ResponseUtil;
-import com.spider.demo.service.SpiderRequestContextService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  * <p>
@@ -30,7 +36,7 @@ public class RequestContextController {
     }
 
     /**
-     * 根据参数查询 RequestContext
+     * 根据参数查询 RequestConfig
      *
      * @param requestContextDTO 查询参数
      * @return requestContextDTO列表
@@ -53,7 +59,7 @@ public class RequestContextController {
     }
 
     /**
-     * 通过dto更新 RequestContext
+     * 通过dto更新 RequestConfig
      *
      * @param requestContextDTO 实体数据
      * @throws CustomException 异常信息

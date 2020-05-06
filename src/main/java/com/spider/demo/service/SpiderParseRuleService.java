@@ -1,7 +1,7 @@
 package com.spider.demo.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.spider.demo.mybatis.entity.ParseRule;
+import com.spider.demo.mybatis.entity.ResolverRule;
 
 /**
  * <p>
@@ -11,6 +11,6 @@ import com.spider.demo.mybatis.entity.ParseRule;
  * @author 编程是一种艺术,code by zengshangxing
  * @since 2020-05-05
  */
-public interface SpiderParseRuleService extends IService<ParseRule> {
+public interface SpiderParseRuleService extends IService<ResolverRule> {
 
 }

@@ -1,4 +1,4 @@
-package com.spider.demo.dto.request;
+package com.spider.demo.api.dto;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -12,17 +12,17 @@ import java.time.LocalDateTime;
 
 /**
  * <p>
- * 
+ *
  * </p>
  *
- * @author 编程是一种艺术,code by zengshangxing
+ * @author 编程是一种艺术, code by zengshangxing
  * @since 2020-05-05
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("auth_value")
-public class AuthValueDTO implements Serializable {
+@TableName("request_context")
+public class RequestContextDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -30,24 +30,35 @@ public class AuthValueDTO implements Serializable {
     private Integer id;
 
     /**
+     * url 匹配模式
+     */
+    private String urlPattern;
+
+
+    /**
      * 域名
      */
     private String domainName;
 
     /**
-     * token值 或者 cookie值
+     * 当前模式的头部
      */
-    private String value;
+    private String currentHeader;
 
     /**
-     * 1 cookie  2 token
+     * 是否继承公共头部 1是
      */
-    private Integer authType;
+    private Boolean extendBaseHeader;
 
     /**
-     * 是否启用
+     * 用户表示  1电脑 2手机 3平板
      */
-    private Boolean enable;
+    private Integer userAgent;
+
+    /**
+     * 解码类型 0不启用 1gzip解码
+     */
+    private Integer decodeType;
 
     private LocalDateTime createTime;
 

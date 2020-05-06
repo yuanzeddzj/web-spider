@@ -1,6 +1,6 @@
 package com.spider.demo.mybatis.mapper;
 
-import com.spider.demo.mybatis.entity.RequestContext;
+import com.spider.demo.mybatis.entity.RequestConfig;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
@@ -11,6 +11,6 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * @author 编程是一种艺术,code by zeng shang xing
  * @since 2020-05-05
  */
-public interface RequestContextMapper extends BaseMapper<RequestContext> {
+public interface RequestContextMapper extends BaseMapper<RequestConfig> {
 
 }

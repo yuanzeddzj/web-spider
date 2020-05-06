@@ -1,28 +1,29 @@
-package com.spider.demo.dto.request;
+package com.spider.demo.mybatis.entity;
 
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import java.time.LocalDateTime;
+import com.baomidou.mybatisplus.annotation.TableLogic;
+import com.baomidou.mybatisplus.annotation.TableField;
+import java.io.Serializable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
-
 /**
  * <p>
- *
+ * 
  * </p>
  *
- * @author 编程是一种艺术, code by zengshangxing
+ * @author 编程是一种艺术,code by zeng shang xing
  * @since 2020-05-05
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("request_context")
-public class RequestContextDTO implements Serializable {
+@TableName("request_config")
+public class RequestConfig implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -33,7 +34,6 @@ public class RequestContextDTO implements Serializable {
      * url 匹配模式
      */
     private String urlPattern;
-
 
     /**
      * 域名
@@ -48,7 +48,7 @@ public class RequestContextDTO implements Serializable {
     /**
      * 是否继承公共头部 1是
      */
-    private Boolean extendBaseHeader;
+    private Integer extendHeader;
 
     /**
      * 用户表示  1电脑 2手机 3平板
@@ -60,10 +60,11 @@ public class RequestContextDTO implements Serializable {
      */
     private Integer decodeType;
 
-    private LocalDateTime createTime;
+    private Integer createTime;
 
-    private LocalDateTime modifyTime;
+    private Integer modifyTime;
 
+    @TableLogic
     private Integer del;
 
 

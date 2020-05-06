@@ -31,87 +31,42 @@ public class TaskModel implements Serializable {
     private Integer id;
 
     /**
-     * 如果是子任务，则具有父任务id
-     */
-    @TableField("parent_id")
-    private Integer parentId;
-
-    /**
      * 链接
      */
-    @TableField("url")
     private String url;
 
     /**
      * 域名
      */
-    @TableField("domain_name")
     private String domainName;
 
     /**
-     * 任务状态
+     * 任务状态 --  执行次数
      */
-    @TableField("status")
-    private Integer status;
-
-    /**
-     * 消息 json
-     */
-    @TableField("msg")
-    private String msg;
-
-    /**
-     * 请求配置 json
-     */
-    @TableField("request_context")
-    private String requestContext;
-
-    /**
-     * 解析配置 json
-     */
-    @TableField("parse_rule")
-    private String parseRule;
-
-    /**
-     * 请求值
-     */
-    @TableField("request_value")
-    private String requestValue;
-
-    /**
-     * 解析值
-     */
-    @TableField("parse_value")
-    private String parseValue;
+    private Integer executeTimes;
 
     /**
      * 是否开启
      */
-    @TableField("enable")
-    private Boolean enable;
+    private Integer enable;
 
     /**
-     * 任务类型 1定时任务 2立即任务 3子任务
+     * 任务类型 1定时任务 2立即任务
      */
-    @TableField("task_type")
     private Integer taskType;
 
     /**
      * 定时任务 调度值
      */
-    @TableField("schedule_value")
     private String scheduleValue;
 
-    @TableField("create_time")
-    private LocalDateTime createTime;
+    private Integer createTime;
 
     /**
      * 任务完成时间
      */
-    @TableField("finish_time")
-    private LocalDateTime finishTime;
+    private Integer modifyTime;
 
-    @TableField("del")
     @TableLogic
     private Integer del;
 

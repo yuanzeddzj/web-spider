@@ -1,9 +1,9 @@
-package com.spider.demo.service;
+package com.spider.demo.api.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.spider.demo.dto.request.RequestContextDTO;
+import com.spider.demo.api.dto.RequestContextDTO;
 import com.spider.demo.exception.CustomException;
-import com.spider.demo.mybatis.entity.RequestContext;
+import com.spider.demo.mybatis.entity.RequestConfig;
 
 import java.util.List;
 
@@ -15,10 +15,10 @@ import java.util.List;
  * @author 编程是一种艺术, code by zengshangxing
  * @since 2020-05-04
  */
-public interface SpiderRequestContextService extends IService<RequestContext> {
+public interface SpiderRequestContextService extends IService<RequestConfig> {
 
     /**
-     * 根据参数查询 RequestContext
+     * 根据参数查询 RequestConfig
      *
      * @param requestContextDTO 查询参数
      * @return requestContextDTO列表
@@ -35,7 +35,7 @@ public interface SpiderRequestContextService extends IService<RequestContext> {
     void deleteRequestContext(Integer id) throws CustomException;
 
     /**
-     * 通过dto更新 RequestContext
+     * 通过dto更新 RequestConfig
      *
      * @param requestContextDTO 实体数据
      * @throws CustomException 异常信息

@@ -1,7 +1,7 @@
-package com.spider.demo.service;
+package com.spider.demo.api.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.spider.demo.dto.request.AuthValueDTO;
+import com.spider.demo.api.dto.AuthValueDTO;
 import com.spider.demo.exception.CustomException;
 import com.spider.demo.mybatis.entity.AuthValue;
 

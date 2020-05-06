@@ -95,7 +95,7 @@ public class CodeGenerator {
 
 //        strategy.setRestControllerStyle(true);
 //        strategy.setEntityBuilderModel(true);
-        strategy.setEntityTableFieldAnnotationEnable(true);
+//        strategy.setEntityTableFieldAnnotationEnable(true);
 
         strategy.setLogicDeleteFieldName("del");
 
