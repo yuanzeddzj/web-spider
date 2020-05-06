@@ -10,6 +10,7 @@ import com.spider.demo.task.dto.TaskDTO;
 import com.spider.demo.task.service.SpiderTaskService;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
+import org.springframework.stereotype.Service;
 
 /**
  * <pre>
@@ -20,6 +21,7 @@ import org.springframework.beans.BeanUtils;
  * @author zengshangxing
  * @date 2020/5/6  18:54
  **/
+@Service
 public class SpiderTaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements
         SpiderTaskService {
 

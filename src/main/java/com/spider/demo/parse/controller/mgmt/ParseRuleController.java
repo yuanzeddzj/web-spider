@@ -40,7 +40,7 @@ public class ParseRuleController {
      * @throws CustomException 异常信息
      */
     @GetMapping("/list")
-    SpiderResponse list(ResolveRuleDTO resolveRuleDTO) throws CustomException {
+    SpiderResponse list(@RequestBody ResolveRuleDTO resolveRuleDTO) throws CustomException {
         return ResponseUtil.okRes(parseRuleService.list(resolveRuleDTO));
     }
 

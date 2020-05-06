@@ -7,6 +7,8 @@ import com.spider.demo.task.service.SpiderTaskDirectRunService;
 import com.spider.demo.task.service.SpiderTaskModelService;
 import com.spider.demo.task.service.SpiderTaskService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.stereotype.Service;
 
 /**
  * <pre>
@@ -17,21 +19,27 @@ import org.springframework.beans.factory.annotation.Autowired;
  * @author zengshangxing
  * @date 2020/5/6  19:27
  **/
+@Service
 public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunService {
 
-    @Autowired
+    final
     SpiderTaskModelService taskModelService;
 
-
-    @Autowired
+    final
     SpiderTaskService taskService;
 
+    public SpiderTaskDirectRunServiceImpl(SpiderTaskModelService taskModelService, SpiderTaskService taskService) {
+        this.taskModelService = taskModelService;
+        this.taskService = taskService;
+    }
+
     /**
-     * 直接执行任务的方法
+     * 异步执行任务的方法
      *
      * @param taskModel 任务模型定义
      */
     @Override
+    @Async("SpiderExecutor")
     public void runTask(TaskModel taskModel) {
 
     }
