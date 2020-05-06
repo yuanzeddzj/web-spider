@@ -26,41 +26,33 @@ import lombok.experimental.Accessors;
 public class AuthValue implements Serializable {
 
     private static final long serialVersionUID = 1L;
-
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
     /**
      * 域名
      */
-    @TableField("domain_name")
     private String domainName;
 
     /**
      * token值 或者 cookie值
      */
-    @TableField("value")
     private String value;
 
     /**
      * 1 cookie  2 token
      */
-    @TableField("auth_type")
     private Integer authType;
 
     /**
-     * 是否启用
+     * 是否启用 1是
      */
-    @TableField("enable")
-    private Boolean enable;
+    private Integer enable;
 
-    @TableField("create_time")
-    private LocalDateTime createTime;
+    private Integer createTime;
 
-    @TableField("modify_time")
-    private LocalDateTime modifyTime;
+    private Integer modifyTime;
 
-    @TableField("del")
     @TableLogic
     private Integer del;
 
