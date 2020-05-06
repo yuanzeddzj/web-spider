@@ -8,7 +8,7 @@ import com.spider.demo.mybatis.entity.RequestConfig;
 import com.spider.demo.request.dto.RequestConfigDTO;
 import com.spider.demo.util.URLUtil;
 import com.spider.demo.mybatis.mapper.RequestContextMapper;
-import com.spider.demo.request.service.SpiderRequestContextService;
+import com.spider.demo.request.service.SpiderRequestConfigService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.AntPathMatcher;
@@ -25,11 +25,12 @@ import java.util.stream.Collectors;
  * @since 2020-05-04
  */
 @Service
-public class SpiderRequestContextServiceImpl extends ServiceImpl<RequestContextMapper, RequestConfig> implements SpiderRequestContextService {
+public class SpiderRequestConfigServiceImpl extends ServiceImpl<RequestContextMapper, RequestConfig> implements
+        SpiderRequestConfigService {
     private final AntPathMatcher path = new AntPathMatcher();
 
     @Override
-    public List<RequestConfigDTO> listRequestContexts(RequestConfigDTO requestContextDTO) throws CustomException {
+    public List<RequestConfigDTO> list(RequestConfigDTO requestContextDTO) throws CustomException {
         List<RequestConfig> requestConfigList = this.list(new QueryWrapper<RequestConfig>()
                 .eq(requestContextDTO.getId() != null, "id", requestContextDTO.getId()));
 
@@ -41,17 +42,17 @@ public class SpiderRequestContextServiceImpl extends ServiceImpl<RequestContextM
     }
 
     @Override
-    public void deleteRequestContext(Integer id) throws CustomException {
+    public void delete(Integer id) throws CustomException {
         this.removeById(id);
     }
 
     @Override
-    public void updateRequestContext(RequestConfigDTO requestContextDTO) throws CustomException {
+    public void update(RequestConfigDTO requestContextDTO) throws CustomException {
         this.updateById(convert(requestContextDTO));
     }
 
     @Override
-    public Integer addRequestContext(RequestConfigDTO requestContextDTO) throws CustomException {
+    public Integer add(RequestConfigDTO requestContextDTO) throws CustomException {
         RequestConfig requestConfig = convert(requestContextDTO);
         this.save(requestConfig);
         return requestConfig.getId();

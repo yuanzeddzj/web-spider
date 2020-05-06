@@ -32,7 +32,7 @@ public class SpiderAppContextServiceImpl extends ServiceImpl<AppContextMapper, A
      * @throws CustomException 异常信息
      */
     @Override
-    public List<AppContextDTO> listAppContexts(AppContextDTO appContextDTO) throws CustomException {
+    public List<AppContextDTO> list(AppContextDTO appContextDTO) throws CustomException {
         return null;
     }
 
@@ -43,7 +43,7 @@ public class SpiderAppContextServiceImpl extends ServiceImpl<AppContextMapper, A
      * @throws CustomException 异常信息
      */
     @Override
-    public void deleteAppContext(Integer id) throws CustomException {
+    public void delete(Integer id) throws CustomException {
         this.removeById(id);
     }
 
@@ -54,7 +54,7 @@ public class SpiderAppContextServiceImpl extends ServiceImpl<AppContextMapper, A
      * @throws CustomException 异常信息
      */
     @Override
-    public void updateAppContext(AppContextDTO appContextDTO) throws CustomException {
+    public void update(AppContextDTO appContextDTO) throws CustomException {
         this.updateById(convert(appContextDTO));
     }
 
@@ -65,7 +65,7 @@ public class SpiderAppContextServiceImpl extends ServiceImpl<AppContextMapper, A
      * @throws CustomException 异常信息
      */
     @Override
-    public Integer addAppContext(AppContextDTO appContextDTO) throws CustomException {
+    public Integer add(AppContextDTO appContextDTO) throws CustomException {
         AppContext appContext = convert(appContextDTO);
         this.save(appContext);
         return appContext.getId();

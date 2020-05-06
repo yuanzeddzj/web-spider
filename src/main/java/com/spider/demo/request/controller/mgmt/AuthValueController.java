@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @since 2020-05-04
  */
 @RestController
-@RequestMapping("/auth-value")
+@RequestMapping("/v1/api/auth-value")
 public class AuthValueController  {
 
 }

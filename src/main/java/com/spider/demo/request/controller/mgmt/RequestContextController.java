@@ -4,13 +4,11 @@ package com.spider.demo.request.controller.mgmt;
 import com.spider.demo.bean.SpiderResponse;
 import com.spider.demo.exception.CustomException;
 import com.spider.demo.request.dto.RequestConfigDTO;
-import com.spider.demo.request.service.SpiderRequestContextService;
+import com.spider.demo.request.service.SpiderRequestConfigService;
 import com.spider.demo.util.ResponseUtil;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -26,12 +24,12 @@ import org.springframework.web.bind.annotation.RestController;
  * @since 2020-05-04
  */
 @RestController
-@RequestMapping("/request-context")
+@RequestMapping("/v1/api/request")
 public class RequestContextController {
-    final SpiderRequestContextService requestContextService;
+    final SpiderRequestConfigService requestContextService;
 
     @Autowired
-    public RequestContextController(SpiderRequestContextService requestContextService) {
+    public RequestContextController(SpiderRequestConfigService requestContextService) {
         this.requestContextService = requestContextService;
     }
 
@@ -42,7 +40,7 @@ public class RequestContextController {
      * @return requestContextDTO列表
      * @throws CustomException 异常信息
      */
-    @GetMapping("/listRequestContexts")
+    @GetMapping("/list")
     List<RequestConfigDTO> listRequestContexts(@RequestBody RequestConfigDTO requestContextDTO) throws CustomException {
         return requestContextService.listRequestContexts(requestContextDTO);
     }
@@ -53,7 +51,7 @@ public class RequestContextController {
      * @param id 主键
      * @throws CustomException 异常信息
      */
-    @DeleteMapping("/deleteRequestContext/{id}")
+    @GetMapping("/delete/{id}")
     void deleteRequestContext(@PathVariable Integer id) throws CustomException {
         requestContextService.deleteRequestContext(id);
     }
@@ -64,7 +62,7 @@ public class RequestContextController {
      * @param requestContextDTO 实体数据
      * @throws CustomException 异常信息
      */
-    @PatchMapping("/updateRequestContext")
+    @PostMapping("/update")
     void updateRequestContext(@RequestBody RequestConfigDTO requestContextDTO) throws CustomException {
         requestContextService.updateRequestContext(requestContextDTO);
     }
@@ -75,7 +73,7 @@ public class RequestContextController {
      * @param requestContextDTO 实体数据
      * @throws CustomException 异常信息
      */
-    @PostMapping("/addRequestContext")
+    @PostMapping("/add")
     SpiderResponse addRequestContext(@RequestBody RequestConfigDTO requestContextDTO) throws CustomException {
         Integer primaryKey = requestContextService.addRequestContext(requestContextDTO);
         return ResponseUtil.okRes(primaryKey);

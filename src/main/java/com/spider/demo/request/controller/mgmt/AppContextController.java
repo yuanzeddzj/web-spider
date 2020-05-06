@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @since 2020-05-04
  */
 @RestController
-@RequestMapping("/app-context")
+@RequestMapping("/v1/api/app-context")
 public class AppContextController  {
 
 }

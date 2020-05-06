@@ -15,7 +15,7 @@ import java.util.List;
  * @author 编程是一种艺术, code by zengshangxing
  * @since 2020-05-04
  */
-public interface SpiderRequestContextService extends IService<RequestConfig> {
+public interface SpiderRequestConfigService extends IService<RequestConfig> {
 
     /**
      * 根据参数查询 RequestConfigDTO
@@ -24,7 +24,7 @@ public interface SpiderRequestContextService extends IService<RequestConfig> {
      * @return requestContextDTO列表
      * @throws CustomException 异常信息
      */
-    List<RequestConfigDTO> listRequestContexts(RequestConfigDTO requestContextDTO) throws CustomException;
+    List<RequestConfigDTO> list(RequestConfigDTO requestContextDTO) throws CustomException;
 
     /**
      * 通过主键删除
@@ -32,7 +32,7 @@ public interface SpiderRequestContextService extends IService<RequestConfig> {
      * @param id 主键
      * @throws CustomException 异常信息
      */
-    void deleteRequestContext(Integer id) throws CustomException;
+    void delete(Integer id) throws CustomException;
 
     /**
      * 通过dto更新 RequestConfigDTO
@@ -40,7 +40,7 @@ public interface SpiderRequestContextService extends IService<RequestConfig> {
      * @param requestContextDTO 实体数据
      * @throws CustomException 异常信息
      */
-    void updateRequestContext(RequestConfigDTO requestContextDTO) throws CustomException;
+    void update(RequestConfigDTO requestContextDTO) throws CustomException;
 
     /**
      * 添加实体
@@ -49,7 +49,7 @@ public interface SpiderRequestContextService extends IService<RequestConfig> {
      * @throws CustomException 异常信息
      * @return 主键
      */
-    Integer addRequestContext(RequestConfigDTO requestContextDTO) throws CustomException;
+    Integer add(RequestConfigDTO requestContextDTO) throws CustomException;
 
     /**
      * 根据链接得到配置对象

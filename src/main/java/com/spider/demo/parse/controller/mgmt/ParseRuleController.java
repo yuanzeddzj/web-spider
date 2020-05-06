@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @since 2020-05-05
  */
 @RestController
-@RequestMapping("//parse-rule")
+@RequestMapping("/v1/api/resolve")
 public class ParseRuleController {
 
 }

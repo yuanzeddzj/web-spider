@@ -23,7 +23,7 @@ public interface SpiderAuthValueService extends IService<AuthValue> {
      * @return authValueDTO列表
      * @throws CustomException 异常信息
      */
-    List<AuthValueDTO> listAuthValues(AuthValueDTO authValueDTO) throws CustomException;
+    List<AuthValueDTO> list(AuthValueDTO authValueDTO) throws CustomException;
 
     /**
      * 通过主键删除
@@ -31,7 +31,7 @@ public interface SpiderAuthValueService extends IService<AuthValue> {
      * @param id 主键
      * @throws CustomException 异常信息
      */
-    void deleteAuthValue(Integer id) throws CustomException;
+    void delete(Integer id) throws CustomException;
 
     /**
      * 通过dto更新 AuthValueDTO
@@ -39,7 +39,7 @@ public interface SpiderAuthValueService extends IService<AuthValue> {
      * @param authValueDTO 实体数据
      * @throws CustomException 异常信息
      */
-    void updateAuthValue(AuthValueDTO authValueDTO) throws CustomException;
+    void update(AuthValueDTO authValueDTO) throws CustomException;
 
     /**
      * 添加实体
@@ -48,5 +48,5 @@ public interface SpiderAuthValueService extends IService<AuthValue> {
      * @throws CustomException 异常信息
      * @return 主键
      */
-    Integer addAuthValue(AuthValueDTO authValueDTO) throws CustomException;
+    Integer add(AuthValueDTO authValueDTO) throws CustomException;
 }

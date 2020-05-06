@@ -24,7 +24,7 @@ public interface SpiderAppContextService extends IService<AppContext> {
      * @return appContextDTO列表
      * @throws CustomException 异常信息
      */
-    List<AppContextDTO> listAppContexts(AppContextDTO appContextDTO) throws CustomException;
+    List<AppContextDTO> list(AppContextDTO appContextDTO) throws CustomException;
 
     /**
      * 通过主键删除
@@ -32,7 +32,7 @@ public interface SpiderAppContextService extends IService<AppContext> {
      * @param id 主键
      * @throws CustomException 异常信息
      */
-    void deleteAppContext(Integer id) throws CustomException;
+    void delete(Integer id) throws CustomException;
 
     /**
      * 通过dto更新 AppContextDTO
@@ -40,7 +40,7 @@ public interface SpiderAppContextService extends IService<AppContext> {
      * @param appContextDTO 实体数据
      * @throws CustomException 异常信息
      */
-    void updateAppContext(AppContextDTO appContextDTO) throws CustomException;
+    void update(AppContextDTO appContextDTO) throws CustomException;
 
     /**
      * 添加实体
@@ -49,7 +49,7 @@ public interface SpiderAppContextService extends IService<AppContext> {
      * @return 主键
      * @throws CustomException 异常信息
      */
-    Integer addAppContext(AppContextDTO appContextDTO) throws CustomException;
+    Integer add(AppContextDTO appContextDTO) throws CustomException;
 
     /**
      * 根据链接得到配置网站配置对象

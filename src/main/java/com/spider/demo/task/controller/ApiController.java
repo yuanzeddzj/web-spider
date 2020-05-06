@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @author zengsx
  */
 @RestController
-@RequestMapping("/spider-request")
+@RequestMapping("/spider-task")
 public class ApiController {
 
 

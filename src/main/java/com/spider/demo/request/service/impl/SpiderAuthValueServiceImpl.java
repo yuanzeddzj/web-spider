@@ -30,7 +30,7 @@ public class SpiderAuthValueServiceImpl extends ServiceImpl<AuthValueMapper, Aut
      * @throws CustomException 异常信息
      */
     @Override
-    public List<AuthValueDTO> listAuthValues(AuthValueDTO authValueDTO) throws CustomException {
+    public List<AuthValueDTO> list(AuthValueDTO authValueDTO) throws CustomException {
         return null;
     }
 
@@ -41,7 +41,7 @@ public class SpiderAuthValueServiceImpl extends ServiceImpl<AuthValueMapper, Aut
      * @throws CustomException 异常信息
      */
     @Override
-    public void deleteAuthValue(Integer id) throws CustomException {
+    public void delete(Integer id) throws CustomException {
         this.removeById(id);
     }
 
@@ -52,7 +52,7 @@ public class SpiderAuthValueServiceImpl extends ServiceImpl<AuthValueMapper, Aut
      * @throws CustomException 异常信息
      */
     @Override
-    public void updateAuthValue(AuthValueDTO authValueDTO) throws CustomException {
+    public void update(AuthValueDTO authValueDTO) throws CustomException {
         this.updateById(convert(authValueDTO));
     }
 
@@ -63,7 +63,7 @@ public class SpiderAuthValueServiceImpl extends ServiceImpl<AuthValueMapper, Aut
      * @throws CustomException 异常信息
      */
     @Override
-    public Integer addAuthValue(AuthValueDTO authValueDTO) throws CustomException {
+    public Integer add(AuthValueDTO authValueDTO) throws CustomException {
         AuthValue authValue = convert(authValueDTO);
         this.save(authValue);
         return authValue.getId();

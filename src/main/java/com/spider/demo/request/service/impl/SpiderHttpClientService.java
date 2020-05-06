@@ -10,7 +10,7 @@ import com.spider.demo.util.JsonUtil;
 import com.spider.demo.util.ResponseUtil;
 import com.spider.demo.request.service.SpiderHttpService;
 import com.spider.demo.request.service.SpiderAppContextService;
-import com.spider.demo.request.service.SpiderRequestContextService;
+import com.spider.demo.request.service.SpiderRequestConfigService;
 import com.spider.demo.util.HtmlUrlUtil;
 import org.apache.http.HttpEntity;
 import org.apache.http.NameValuePair;
@@ -49,14 +49,14 @@ import java.util.Map;
 public class SpiderHttpClientService implements SpiderHttpService {
 
     final
-    SpiderRequestContextService requestContextService;
+    SpiderRequestConfigService requestContextService;
 
     final
     SpiderAppContextService appContextService;
 
     private static final CloseableHttpClient HTTP_CLIENT = HttpClients.createDefault();
 
-    public SpiderHttpClientService(SpiderRequestContextService requestContextService, SpiderAppContextService appContextService) {
+    public SpiderHttpClientService(SpiderRequestConfigService requestContextService, SpiderAppContextService appContextService) {
         this.requestContextService = requestContextService;
         this.appContextService = appContextService;
     }
