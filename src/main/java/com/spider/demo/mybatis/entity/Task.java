@@ -2,7 +2,6 @@ package com.spider.demo.mybatis.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
-import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableField;
 import java.io.Serializable;
@@ -92,12 +91,12 @@ public class Task implements Serializable {
     /**
      * 任务开始时间
      */
-    private LocalDateTime startTime;
+    private Integer startTime;
 
     /**
      * 任务完成时间
      */
-    private LocalDateTime endTime;
+    private Integer endTime;
 
     /**
      * 逻辑删除 1删除
