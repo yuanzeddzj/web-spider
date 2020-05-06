@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/spider-task")
-public class ApiController {
+public class ApiTaskController {
 
 
 

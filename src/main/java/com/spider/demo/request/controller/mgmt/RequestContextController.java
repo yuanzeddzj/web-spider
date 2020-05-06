@@ -41,8 +41,8 @@ public class RequestContextController {
      * @throws CustomException 异常信息
      */
     @GetMapping("/list")
-    List<RequestConfigDTO> listRequestContexts(@RequestBody RequestConfigDTO requestContextDTO) throws CustomException {
-        return requestContextService.listRequestContexts(requestContextDTO);
+    List<RequestConfigDTO> list(@RequestBody RequestConfigDTO requestContextDTO) throws CustomException {
+        return requestContextService.list(requestContextDTO);
     }
 
     /**
@@ -52,8 +52,8 @@ public class RequestContextController {
      * @throws CustomException 异常信息
      */
     @GetMapping("/delete/{id}")
-    void deleteRequestContext(@PathVariable Integer id) throws CustomException {
-        requestContextService.deleteRequestContext(id);
+    void delete(@PathVariable Integer id) throws CustomException {
+        requestContextService.delete(id);
     }
 
     /**
@@ -63,8 +63,8 @@ public class RequestContextController {
      * @throws CustomException 异常信息
      */
     @PostMapping("/update")
-    void updateRequestContext(@RequestBody RequestConfigDTO requestContextDTO) throws CustomException {
-        requestContextService.updateRequestContext(requestContextDTO);
+    void update(@RequestBody RequestConfigDTO requestContextDTO) throws CustomException {
+        requestContextService.update(requestContextDTO);
     }
 
     /**
@@ -74,8 +74,8 @@ public class RequestContextController {
      * @throws CustomException 异常信息
      */
     @PostMapping("/add")
-    SpiderResponse addRequestContext(@RequestBody RequestConfigDTO requestContextDTO) throws CustomException {
-        Integer primaryKey = requestContextService.addRequestContext(requestContextDTO);
+    SpiderResponse add(@RequestBody RequestConfigDTO requestContextDTO) throws CustomException {
+        Integer primaryKey = requestContextService.add(requestContextDTO);
         return ResponseUtil.okRes(primaryKey);
     }
 }
