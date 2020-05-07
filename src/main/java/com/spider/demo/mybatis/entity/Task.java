@@ -15,7 +15,7 @@ import lombok.experimental.Accessors;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-06
+ * @since 2020-05-08
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -30,12 +30,9 @@ public class Task implements Serializable {
     /**
      * 任务模型id
      */
+    @TableField("taskModelId")
     private Integer taskModelId;
 
-    /**
-     * 实例 id  uuid
-     */
-    private String instanceId;
     /**
      * 如果是子任务，则具有父任务id
      */
@@ -45,6 +42,11 @@ public class Task implements Serializable {
      * 链接
      */
     private String url;
+
+    /**
+     * 实例 id  uuid
+     */
+    private String instanceId;
 
     /**
      * 父链接  refer

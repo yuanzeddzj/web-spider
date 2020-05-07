@@ -62,6 +62,20 @@ public class SpiderHttpClientService implements SpiderHttpService {
     }
 
     /**
+     * 通过配置类请求
+     *
+     * @param requestConfigDTO 配置类
+     * @param url              链接
+     * @return 请求结果
+     * @throws CustomException 异常
+     */
+    @Override
+    public String request(RequestConfigDTO requestConfigDTO, String url) throws CustomException {
+
+        return null;
+    }
+
+    /**
      * 请求url 获取内容
      *
      * @param method http 方法

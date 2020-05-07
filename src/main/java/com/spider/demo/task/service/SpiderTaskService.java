@@ -36,17 +36,17 @@ public interface SpiderTaskService extends IService<Task> {
     /**
      * 通过dto更新 
      *
-     * @param taskDTO 实体数据
+     * @param task 实体数据
      * @throws CustomException 异常信息
      */
-    void update(TaskDTO taskDTO) throws CustomException;
+    void update(Task task) throws CustomException;
 
     /**
      * 添加实体
      *
-     * @param taskDTO 实体数据
+     * @param task 实体数据
      * @throws CustomException 异常信息
      * @return 主键
      */
-    Integer add(TaskDTO taskDTO) throws CustomException;
+    Integer add(Task task) throws CustomException;
 }

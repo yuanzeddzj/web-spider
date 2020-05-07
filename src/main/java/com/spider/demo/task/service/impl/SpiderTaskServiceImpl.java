@@ -8,7 +8,9 @@ import com.spider.demo.mybatis.mapper.TaskMapper;
 import com.spider.demo.request.dto.AppContextDTO;
 import com.spider.demo.task.dto.TaskDTO;
 import com.spider.demo.task.service.SpiderTaskService;
+
 import java.util.List;
+
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
@@ -51,25 +53,23 @@ public class SpiderTaskServiceImpl extends ServiceImpl<TaskMapper, Task> impleme
     /**
      * 通过dto更新
      *
-     * @param taskDTO 实体数据
+     * @param task 实体数据
      * @throws CustomException 异常信息
      */
     @Override
-    public void update(TaskDTO taskDTO) throws CustomException {
-        this.updateById(convert(taskDTO));
+    public void update(Task task) throws CustomException {
+        this.updateById(task);
     }
 
     /**
      * 添加实体
      *
-     * @param taskDTO 实体数据
+     * @param task 实体数据
      * @return 主键
      * @throws CustomException 异常信息
      */
     @Override
-    public Integer add(TaskDTO taskDTO) throws CustomException {
-        Task task = new Task();
-        BeanUtils.copyProperties(taskDTO, task);
+    public Integer add(Task task) throws CustomException {
         this.save(task);
         return task.getId();
     }

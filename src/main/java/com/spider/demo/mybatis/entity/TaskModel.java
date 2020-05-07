@@ -16,7 +16,7 @@ import lombok.experimental.Accessors;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-06
+ * @since 2020-05-08
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -42,6 +42,7 @@ public class TaskModel implements Serializable {
     /**
      * 累计执行次数
      */
+    @TableField("executeTimes")
     private Integer executeTimes;
 
     /**
@@ -55,13 +56,9 @@ public class TaskModel implements Serializable {
     private Integer taskType;
 
     /**
-     * 定时任务 调度值
-     */
-    private String scheduleValue;
-
-    /**
      * 子任务递归深度 最深
      */
+    @TableField("childDepth")
     private Integer childDepth;
 
     /**

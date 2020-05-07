@@ -17,7 +17,7 @@ import java.io.Serializable;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-06
+ * @since 2020-05-07
  */
 @Data
 @ToString
@@ -43,6 +43,11 @@ public class TaskDTO implements Serializable {
     private String url;
 
     /**
+     * 实例 id  uuid
+     */
+    private String instanceId;
+
+    /**
      * 父链接  refer
      */
     private String parentUrl;
@@ -53,7 +58,7 @@ public class TaskDTO implements Serializable {
     private String domainName;
 
     /**
-     * 任务状态 -2人工停止 -1失败 0未开始  1完成
+     * 任务状态 -2人工停止 -1失败 0未开始  1进行中 2完成
      */
     private Integer status;
 

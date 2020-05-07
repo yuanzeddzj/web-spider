@@ -14,7 +14,7 @@ import java.io.Serializable;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-06
+ * @since 2020-05-07
  */
 @Data
 @ToString
@@ -50,22 +50,8 @@ public class TaskModelDTO implements Serializable {
     private Integer taskType;
 
     /**
-     * 定时任务 调度值
-     */
-    private String scheduleValue;
-
-    /**
      * 子任务递归深度 最深
      */
     private Integer childDepth;
 
-    /**
-     * 创建时间
-     */
-    private Integer createTime;
-
-    /**
-     * 修改时间
-     */
-    private Integer modifyTime;
 }

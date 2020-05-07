@@ -17,7 +17,7 @@ import java.io.Serializable;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-06
+ * @since 2020-05-07
  */
 @Data
 @ToString
@@ -81,15 +81,5 @@ public class AppContextDTO implements Serializable {
      * 解码类型 0不启用 1gzip解码
      */
     private Integer decodeType;
-
-    /**
-     * 创建时间
-     */
-    private Integer createTime;
-
-    /**
-     * 修改时间
-     */
-    private Integer modifyTime;
 
 }

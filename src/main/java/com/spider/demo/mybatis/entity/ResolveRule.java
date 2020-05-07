@@ -15,7 +15,7 @@ import lombok.experimental.Accessors;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-06
+ * @since 2020-05-08
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -29,18 +29,19 @@ public class ResolveRule implements Serializable {
     private Integer id;
 
     /**
-     * url 匹配模式
-     */
-    private String urlPattern;
-    /**
      * 域名
      */
     private String domainName;
 
     /**
-     * 文本类型 1html 2json
+     * url 匹配模式
      */
-    private Integer contentType;
+    private String urlPattern;
+
+    /**
+     * 解析规则
+     */
+    private String rule;
 
     /**
      * 1-css、2-re、3-xpath、4-json key
@@ -56,11 +57,6 @@ public class ResolveRule implements Serializable {
      * 属性key
      */
     private String attrKey;
-
-    /**
-     * 选择器的结果是一个对象  1 是  0否
-     */
-    private Integer onlyOne;
 
     /**
      * 当值为url时，是否直接请求 1是 2否

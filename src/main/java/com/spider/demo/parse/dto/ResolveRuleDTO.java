@@ -17,7 +17,7 @@ import java.io.Serializable;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-06
+ * @since 2020-05-07
  */
 @Data
 @ToString
@@ -33,9 +33,14 @@ public class ResolveRuleDTO implements Serializable {
     private String domainName;
 
     /**
-     * 文本类型 1html 2json
+     * url 匹配模式
      */
-    private Integer contentType;
+    private String urlPattern;
+
+    /**
+     * 解析规则
+     */
+    private String rule;
 
     /**
      * 1-css、2-re、3-xpath、4-json key

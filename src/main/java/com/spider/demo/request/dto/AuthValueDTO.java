@@ -17,7 +17,7 @@ import java.io.Serializable;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-06
+ * @since 2020-05-07
  */
 @Data
 @ToString
@@ -46,9 +46,5 @@ public class AuthValueDTO implements Serializable {
      * 是否启用 1是
      */
     private Integer enable;
-
-    private Integer createTime;
-
-    private Integer modifyTime;
 
 }
