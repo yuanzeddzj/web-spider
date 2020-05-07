@@ -15,10 +15,17 @@ public interface SpiderTaskDirectRunService {
 
 
     /**
-     * 直接执行任务的方法
+     * 定时任务执行方法
      *
      * @param taskModel 任务模型定义
      */
-    void runTask(TaskModel taskModel);
+    void scheduleTask(TaskModel taskModel);
+
+    /**
+     * 即时任务执行方法
+     *
+     * @param taskModel 任务模型定义
+     */
+    void immediateTask(TaskModel taskModel);
 
 }

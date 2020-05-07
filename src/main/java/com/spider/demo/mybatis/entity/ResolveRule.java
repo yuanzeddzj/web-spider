@@ -29,6 +29,10 @@ public class ResolveRule implements Serializable {
     private Integer id;
 
     /**
+     * url 匹配模式
+     */
+    private String urlPattern;
+    /**
      * 域名
      */
     private String domainName;
@@ -52,6 +56,11 @@ public class ResolveRule implements Serializable {
      * 属性key
      */
     private String attrKey;
+
+    /**
+     * 选择器的结果是一个对象  1 是  0否
+     */
+    private Integer onlyOne;
 
     /**
      * 当值为url时，是否直接请求 1是 2否

@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.spider.demo.exception.CustomException;
 import com.spider.demo.mybatis.entity.ResolveRule;
 import com.spider.demo.parse.dto.ResolveRuleDTO;
+import com.spider.demo.request.dto.RequestConfigDTO;
 import java.util.List;
 
 /**
@@ -48,4 +49,12 @@ public interface SpiderResolveRuleService extends IService<ResolveRule> {
      * @return 主键
      */
     Integer add(ResolveRuleDTO resolverRuleDTO) throws CustomException;
+
+    /**
+     * 根据链接得到配置对象
+     * @param url 请求链接
+     * @return 配置对象
+     * @throws CustomException 异常信息
+     */
+     List<ResolveRuleDTO> getContextByUrl(String url) throws CustomException;
 }

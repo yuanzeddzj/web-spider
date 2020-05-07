@@ -33,6 +33,10 @@ public class Task implements Serializable {
     private Integer taskModelId;
 
     /**
+     * 实例 id  uuid
+     */
+    private String instanceId;
+    /**
      * 如果是子任务，则具有父任务id
      */
     private Integer parentId;
@@ -53,7 +57,7 @@ public class Task implements Serializable {
     private String domainName;
 
     /**
-     * 任务状态 -2人工停止 -1失败 0未开始  1完成
+     * 任务状态 -2人工停止 -1失败 0未开始  1进行中 2完成
      */
     private Integer status;
 

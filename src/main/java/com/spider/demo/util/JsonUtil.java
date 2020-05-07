@@ -17,4 +17,8 @@ public class JsonUtil {
                 new TypeReference<HashMap<String, String>>() {
                 });
     }
+
+    public static String objectToString(Object object){
+        return JSON.toJSONString(object);
+    }
 }

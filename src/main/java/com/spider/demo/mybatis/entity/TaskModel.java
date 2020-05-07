@@ -42,7 +42,6 @@ public class TaskModel implements Serializable {
     /**
      * 累计执行次数
      */
-    @TableField("executeTimes")
     private Integer executeTimes;
 
     /**
@@ -63,7 +62,6 @@ public class TaskModel implements Serializable {
     /**
      * 子任务递归深度 最深
      */
-    @TableField("childDepth")
     private Integer childDepth;
 
     /**

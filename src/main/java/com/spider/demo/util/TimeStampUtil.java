@@ -120,11 +120,22 @@ public class TimeStampUtil {
     /**
      * Date类型转换为10位时间戳
      *
-     * @param time  Date
+     * @param time Date
      * @return 10位时间戳
      */
     public static Integer date2Timestamp(Date time) {
         Timestamp ts = new Timestamp(time.getTime());
+        return (int) ((ts.getTime()) / 1000);
+    }
+
+
+    /**
+     * 当前 时间10位时间戳
+     *
+     * @return 10位时间戳
+     */
+    public static Integer getNow() {
+        Timestamp ts = new Timestamp(System.currentTimeMillis());
         return (int) ((ts.getTime()) / 1000);
     }
 

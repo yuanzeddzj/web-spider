@@ -17,8 +17,9 @@ public enum ExceptionEnum {
      * 资源不存在
      */
     RESOURCE_NOT_FOUND("当前查找资源不存在", 1001),
-    REQUEST_CONTEXT_NOT_FOUND("对应的不存在", 1002),
+    REQUEST_CONTEXT_NOT_FOUND("对应的RequestConfig不存在", 1002),
     APP_CONTEXT_NOT_FOUND("对应的AppContext不存在", 1003),
+    RESOLVE_CONTEXT_NOT_FOUND("对应的ResolveRule不存在", 1003),
     /**
      *
      */
