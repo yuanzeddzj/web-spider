@@ -1,9 +1,6 @@
 package com.spider.demo.task.service.impl;
 
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.spider.demo.exception.CustomException;
-import com.spider.demo.mybatis.entity.RequestConfig;
 import com.spider.demo.mybatis.entity.Task;
 import com.spider.demo.mybatis.entity.TaskModel;
 import com.spider.demo.parse.dto.ResolveRuleDTO;
@@ -16,16 +13,12 @@ import com.spider.demo.task.service.SpiderTaskDirectRunService;
 import com.spider.demo.task.service.SpiderTaskModelService;
 import com.spider.demo.task.service.SpiderTaskService;
 import com.spider.demo.util.JsonUtil;
-import com.spider.demo.util.TimeStampUtil;
 import com.spider.demo.util.UuidUtil;
 
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
@@ -80,6 +73,14 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
     private Integer endTime;
 
 
+    /**
+     * 创建子任务
+     *
+     * @param parent   父任务
+     * @param childUrl 子任务链接
+     * @param addRefer 是否启用refer头部
+     * @return
+     */
     private Task createChildTask(Task parent, String childUrl, boolean addRefer) {
         Task child = new Task();
 
@@ -126,6 +127,7 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
 
             //存储值
             task.setResolveValue(JsonUtil.objectToString(parseData));
+            taskService.update(task);
 
         } catch (CustomException ex) {
             Map<String, Object> msg = new HashMap<>(2);
@@ -164,7 +166,7 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
      */
     @Override
     public void scheduleTask(TaskModel taskModel) {
-        Task task = parseTask(taskModel);
+        Task task = parseTaskModel(taskModel);
         scheduleRun(task, taskModel);
     }
 
@@ -175,7 +177,7 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
      */
     @Override
     public void immediateTask(TaskModel taskModel) {
-        Task task = parseTask(taskModel);
+        Task task = parseTaskModel(taskModel);
         immediateRun(task, taskModel);
     }
 
@@ -185,7 +187,7 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
      * @param taskModel 任务模型
      * @return 任务实例
      */
-    private Task parseTask(TaskModel taskModel) {
+    private Task parseTaskModel(TaskModel taskModel) {
         Task task = new Task();
         task.setDepth(1);
         task.setDomainName(taskModel.getDomainName());
