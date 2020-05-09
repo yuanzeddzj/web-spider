@@ -1,12 +1,21 @@
 package com.spider.demo.task.runner;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.spider.demo.mybatis.entity.Task;
+import com.spider.demo.mybatis.entity.TaskModel;
+import com.spider.demo.task.service.SpiderTaskService;
+import com.spider.demo.task.service.impl.SpiderTaskModelServiceImpl;
 import com.spider.demo.util.TimeStampUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 /**
  * 定时任务
@@ -16,35 +25,15 @@ import java.util.Date;
 @Configuration
 @EnableScheduling
 @Slf4j
-public class ScheduleTask {
-    /**
-     * 定时任务执行次数
-     */
-    private Integer count = 1;
+public class ScheduleConfig {
+
+
+
+
 
 //    fixedDelay和fixedRate，单位是毫秒
 //    fixedRate就是每多次分钟一次，不论你业务执行花费了多少时间。我都是1分钟执行1次，
 //    而fixedDelay是当任务执行完毕后1分钟在执行。所以根据实际业务不同，我们会选择不同的方式。
-
-    /**
-     * 执行完一次等待一分钟
-     */
-    @Scheduled(fixedDelay = 1000 * 10)
-    public void taskRunner() {
-        log.info("开始执行第:" + (count++) + "次   " + TimeStampUtil.date2String(new Date()));
-        // 扫描任务
-        taskScanner();
-        log.info("结束执行第:" + (count++) + "次   " + TimeStampUtil.date2String(new Date()));
-    }
-
-    /**
-     * 先扫描 没完成的实例，优先单次执行的实例
-     * 其次是定时任务的实例
-     * 扫描定时任务模型，开始定时任务
-     */
-    public void taskScanner() {
-
-    }
 
 
 //    @Scheduled(cron = "")

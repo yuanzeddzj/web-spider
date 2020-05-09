@@ -9,7 +9,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-08
+ * @since 2020-05-09
  */
 public interface RequestConfigMapper extends BaseMapper<RequestConfig> {
 
