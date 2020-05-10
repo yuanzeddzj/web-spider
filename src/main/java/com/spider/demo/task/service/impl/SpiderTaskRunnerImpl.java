@@ -10,7 +10,7 @@ import com.spider.demo.parse.service.SpiderResolveService;
 import com.spider.demo.request.dto.RequestConfigDTO;
 import com.spider.demo.request.service.SpiderHttpService;
 import com.spider.demo.request.service.SpiderRequestConfigService;
-import com.spider.demo.task.service.SpiderTaskDirectRunService;
+import com.spider.demo.task.service.SpiderTaskRunner;
 import com.spider.demo.task.service.SpiderTaskModelService;
 import com.spider.demo.task.service.SpiderTaskService;
 import com.spider.demo.util.*;
@@ -18,17 +18,13 @@ import com.spider.demo.util.*;
 import java.util.*;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.security.web.util.UrlUtils;
 import org.springframework.stereotype.Service;
 
 /**
  * <pre>
- * classname SpiderTaskDirectRunServiceImpl
+ * classname SpiderTaskRunner
  * description
  * </pre>
  *
@@ -37,7 +33,7 @@ import org.springframework.stereotype.Service;
  **/
 @Service
 @Slf4j
-public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunService {
+public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
 
     final
     SpiderTaskModelService taskModelService;
@@ -52,7 +48,7 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
     SpiderResolveRuleService resolveRuleService;
 
 
-    public SpiderTaskDirectRunServiceImpl(SpiderTaskModelService taskModelService, SpiderTaskService taskService, SpiderRequestConfigService requestConfigService, SpiderResolveRuleService resolveRuleService, SpiderHttpService spiderHttpService, SpiderResolveService spiderResolveService, SpiderTaskService spiderTaskService, SpiderTaskModelServiceImpl spiderTaskModelService) {
+    public SpiderTaskRunnerImpl(SpiderTaskModelService taskModelService, SpiderTaskService taskService, SpiderRequestConfigService requestConfigService, SpiderResolveRuleService resolveRuleService, SpiderHttpService spiderHttpService, SpiderResolveService spiderResolveService, SpiderTaskService spiderTaskService, SpiderTaskModelServiceImpl spiderTaskModelService) {
         this.taskModelService = taskModelService;
         this.taskService = taskService;
         this.requestConfigService = requestConfigService;

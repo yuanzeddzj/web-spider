@@ -4,14 +4,14 @@ import com.spider.demo.mybatis.entity.TaskModel;
 
 /**
  * <pre>
- * classname SpiderTaskDirectRunService
+ * classname SpiderTaskRunner
  * description 直接执行任务的方法
  * </pre>
  *
  * @author zengshangxing
  * @date 2020/5/6  19:25
  **/
-public interface SpiderTaskDirectRunService {
+public interface SpiderTaskRunner {
 
 
     /**
