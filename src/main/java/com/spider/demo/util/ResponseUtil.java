@@ -24,4 +24,12 @@ public class ResponseUtil {
         response.setStatus(SpiderResponse.OK);
         return response;
     }
+
+    public static SpiderResponse okRes(String msg) {
+        SpiderResponse response = new SpiderResponse();
+        response.setData(null);
+        response.setMsg(msg);
+        response.setStatus(SpiderResponse.OK);
+        return response;
+    }
 }

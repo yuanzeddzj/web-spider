@@ -121,7 +121,14 @@ public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
      */
     private void taskRun(Task task, TaskModel taskModel) {
 
+        //正在进行中 1
+        task.setStatus(1);
+        taskService.updateById(task);
+
+
         try {
+            //等待
+            Thread.sleep(1000);
             task.setStartTime(TimeStampUtil.getNow());
             //出现异常会直接跳出
             // 请求配置
@@ -145,6 +152,8 @@ public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
                     if (HtmlUrlUtil.isUrl(value)) {
                         if (ruleDTO.getUrlDirectRequest() == 1) {
                             Task taskChild = createChildTask(task, value, ruleDTO.getBindRequest() == 1);
+                            //等待
+                            Thread.sleep(1000);
                             // 1定时任务 2即时任务
                             if (taskModel.getTaskType() == 1) {
                                 scheduleRun(taskChild, taskModel);
@@ -158,10 +167,11 @@ public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
             //存储值
             task.setResolveValue(JsonUtil.objectToString(parseData));
             task.setEndTime(TimeStampUtil.getNow());
-            task.setStatus(1);
+            //执行成功 2
+            task.setStatus(2);
             taskService.update(task);
 
-        } catch (CustomException ex) {
+        } catch (CustomException | InterruptedException ex) {
             Map<String, Object> msg = new HashMap<>(2);
             msg.put("msg", ex.getMessage());
             msg.put("stack", ex.getStackTrace());
