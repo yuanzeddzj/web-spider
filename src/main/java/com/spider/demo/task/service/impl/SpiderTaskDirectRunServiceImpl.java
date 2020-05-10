@@ -51,10 +51,6 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
     final
     SpiderResolveRuleService resolveRuleService;
 
-    /**
-     * 定时任务执行次数
-     */
-    private Integer count = 1;
 
     public SpiderTaskDirectRunServiceImpl(SpiderTaskModelService taskModelService, SpiderTaskService taskService, SpiderRequestConfigService requestConfigService, SpiderResolveRuleService resolveRuleService, SpiderHttpService spiderHttpService, SpiderResolveService spiderResolveService, SpiderTaskService spiderTaskService, SpiderTaskModelServiceImpl spiderTaskModelService) {
         this.taskModelService = taskModelService;
@@ -79,13 +75,18 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
     final
     SpiderTaskModelServiceImpl spiderTaskModelService;
 
+    /**
+     * 定时任务执行次数
+     */
+    private Integer failTaskCount = 1;
+    private Integer scheduleTaskCount = 1;
 
     /**
      * 执行完一次等待一分钟
      */
     @Scheduled(fixedDelay = 1000 * 10)
     public void failTask() {
-        log.info("失败重试 开始执行第:" + (count++) + "次   " + TimeStampUtil.date2String(new Date()));
+        log.info("失败任务扫描重试 开始执行第:" + (failTaskCount++) + "次   " + TimeStampUtil.date2String(new Date()));
         // 扫描任务
         List<Integer> ids = new ArrayList<>();
         ids.add(-1);
@@ -97,7 +98,7 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
             TaskModel taskModel = spiderTaskModelService.getById(task.getTaskModelId());
             retryRun(task, taskModel);
         }
-        log.info("失败重试 结束执行第:" + (count++) + "次   " + TimeStampUtil.date2String(new Date()));
+        log.info("失败任务扫描重试 结束执行第:" + (failTaskCount++) + "次   " + TimeStampUtil.date2String(new Date()));
     }
 
     /**
@@ -105,7 +106,7 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
      */
     @Scheduled(fixedDelay = 1000 * 10)
     public void scheduleTask() {
-        log.info("定时任务 开始执行第:" + (count++) + "次   " + TimeStampUtil.date2String(new Date()));
+        log.info("定时任务扫描执行 开始执行第:" + (scheduleTaskCount++) + "次   " + TimeStampUtil.date2String(new Date()));
         // 扫描任务
         List<TaskModel> taskModels = spiderTaskModelService.list(
                 new QueryWrapper<TaskModel>().eq("task_type", 1)
@@ -113,7 +114,7 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
         for (TaskModel taskModel : taskModels) {
             scheduleTask(taskModel);
         }
-        log.info("定时任务 结束执行第:" + (count++) + "次   " + TimeStampUtil.date2String(new Date()));
+        log.info("定时任务扫描执行 结束执行第:" + (scheduleTaskCount++) + "次   " + TimeStampUtil.date2String(new Date()));
     }
 
     /**
@@ -125,15 +126,14 @@ public class SpiderTaskDirectRunServiceImpl implements SpiderTaskDirectRunServic
     private void taskRun(Task task, TaskModel taskModel) {
 
         try {
+            task.setStartTime(TimeStampUtil.getNow());
+            //出现异常会直接跳出
             // 请求配置
             RequestConfigDTO requestConfig = requestConfigService.getContextByUrl(task.getUrl());
+            task.setRequestConfig(JsonUtil.objectToString(requestConfig));
             // 解析配置
             List<ResolveRuleDTO> ruleDTOList = resolveRuleService.getContextByUrl(task.getUrl());
-            // 配置日志存储
-            task.setRequestConfig(JsonUtil.objectToString(requestConfig));
             task.setResolveRule(JsonUtil.objectToString(ruleDTOList));
-            task.setStartTime(TimeStampUtil.getNow());
-
             String html = spiderHttpService.request(requestConfig, task.getUrl());
             task.setRequestValue(html);
             Map<String, List<String>> parseData = new HashMap<>(ruleDTOList.size());
