@@ -1,4 +1,4 @@
-package com.spider.demo.task.controller.mgmt;
+package com.spider.demo.task.controller;
 
 
 import com.spider.demo.bean.SpiderResponse;

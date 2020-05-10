@@ -1,4 +1,4 @@
-package com.spider.demo.parse.controller.mgmt;
+package com.spider.demo.parse.controller;
 
 
 import com.spider.demo.bean.SpiderResponse;

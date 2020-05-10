@@ -1,4 +1,4 @@
-package com.spider.demo.request.controller.mgmt;
+package com.spider.demo.request.controller;
 
 
 import com.spider.demo.bean.SpiderResponse;
