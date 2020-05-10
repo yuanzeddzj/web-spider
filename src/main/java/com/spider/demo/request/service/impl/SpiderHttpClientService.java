@@ -61,19 +61,7 @@ public class SpiderHttpClientService implements SpiderHttpService {
         this.appContextService = appContextService;
     }
 
-    /**
-     * 通过配置类请求
-     *
-     * @param requestConfigDTO 配置类
-     * @param url              链接
-     * @return 请求结果
-     * @throws CustomException 异常
-     */
-    @Override
-    public String request(RequestConfigDTO requestConfigDTO, String url) throws CustomException {
 
-        return null;
-    }
 
     /**
      * 请求url 获取内容
@@ -86,7 +74,7 @@ public class SpiderHttpClientService implements SpiderHttpService {
      * @throws CustomException 可能出现的异常
      */
     @Override
-    public SpiderResponse request(HttpMethod method, String url, Map<String, String> data, String refer) throws CustomException {
+    public String request(HttpMethod method, String url, Map<String, String> data, String refer) throws CustomException {
         if (HttpMethod.GET.equals(method)) {
             return getHtml(url, data, refer);
         } else if (HttpMethod.POST.equals(method)) {
@@ -105,7 +93,7 @@ public class SpiderHttpClientService implements SpiderHttpService {
      * @return 返回内容
      * @throws CustomException 可能出现的异常
      */
-    public SpiderResponse getHtml(String url, Map<String, String> data, String refer) throws CustomException {
+    public String getHtml(String url, Map<String, String> data, String refer) throws CustomException {
         String params = "";
         if (data != null && data.size() > 0) {
             List<NameValuePair> parameters = new ArrayList<>(data.size());
@@ -125,7 +113,7 @@ public class SpiderHttpClientService implements SpiderHttpService {
     }
 
 
-    public SpiderResponse postHtml(String url, Map<String, String> data, String refer) throws CustomException {
+    public String postHtml(String url, Map<String, String> data, String refer) throws CustomException {
         HttpPost httpPost = new HttpPost(url);
         if (data != null && data.size() > 0) {
             List<NameValuePair> parameters = new ArrayList<>(data.size());
@@ -147,7 +135,7 @@ public class SpiderHttpClientService implements SpiderHttpService {
      * @return 返回内容
      * @throws CustomException 可能出现的异常
      */
-    private SpiderResponse execute(HttpUriRequest request, String url, String refer) throws CustomException {
+    private String execute(HttpUriRequest request, String url, String refer) throws CustomException {
         RequestConfigDTO requestContextDTO = requestContextService.getContextByUrl(url);
         AppContextDTO appContextDTO = appContextService.getContextByUrl(url);
 
@@ -202,6 +190,6 @@ public class SpiderHttpClientService implements SpiderHttpService {
                 e.printStackTrace();
             }
         }
-        return ResponseUtil.okRes(content);
+        return content;
     }
 }

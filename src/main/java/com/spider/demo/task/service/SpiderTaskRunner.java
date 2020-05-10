@@ -1,5 +1,6 @@
 package com.spider.demo.task.service;
 
+import com.spider.demo.mybatis.entity.Task;
 import com.spider.demo.mybatis.entity.TaskModel;
 
 /**
@@ -27,5 +28,13 @@ public interface SpiderTaskRunner {
      * @param taskModel 任务模型定义
      */
     void immediateTask(TaskModel taskModel);
+
+
+    /**
+     * 用户重新执行任务
+     * @param task 任务
+     * @param taskModel 任务模型
+     */
+    void userRetryTask(Task task, TaskModel taskModel);
 
 }

@@ -18,6 +18,7 @@ import com.spider.demo.util.*;
 import java.util.*;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpMethod;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -137,7 +138,8 @@ public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
             // 解析配置
             List<ResolveRuleDTO> ruleDTOList = resolveRuleService.getContextByUrl(task.getUrl());
             task.setResolveRule(JsonUtil.objectToString(ruleDTOList));
-            String html = spiderHttpService.request(requestConfig, task.getUrl());
+            String html = spiderHttpService
+                    .request(HttpMethod.GET, task.getUrl(), null, task.getParentUrl());
             task.setRequestValue(html);
             Map<String, List<String>> parseData = new HashMap<>(ruleDTOList.size());
             for (ResolveRuleDTO ruleDTO : ruleDTOList) {
@@ -231,6 +233,22 @@ public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
     @Override
     public void immediateTask(TaskModel taskModel) {
         immediateRun(parseTaskModel(taskModel), taskModel);
+    }
+
+
+    /**
+     * 用户重新执行任务
+     *
+     * @param task      任务
+     * @param taskModel 任务模型
+     */
+    @Override
+    public void userRetryTask(Task task, TaskModel taskModel) {
+        if (taskModel.getTaskType() == 1) {
+            scheduleRun(task, taskModel);
+        } else {
+            immediateRun(task, taskModel);
+        }
     }
 
     /**
