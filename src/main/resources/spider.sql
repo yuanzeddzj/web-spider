@@ -17,7 +17,7 @@ CREATE TABLE `app_context`  (
   `modify_time` int(10) DEFAULT NULL COMMENT '修改时间',
   `del` int(11) DEFAULT NULL COMMENT '逻辑删除标志 1删除',
   PRIMARY KEY (`id`) 
-);
+) AUTO_INCREMENT = 1;
 
 -- ----------------------------
 -- Table structure for auth_value
@@ -33,7 +33,7 @@ CREATE TABLE `auth_value`  (
   `modify_time` int(11) DEFAULT NULL,
   `del` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`) 
-) ;
+) AUTO_INCREMENT = 1;
 
 -- ----------------------------
 -- Table structure for request_config
@@ -51,7 +51,7 @@ CREATE TABLE `request_config`  (
   `modify_time` int(11) DEFAULT NULL COMMENT '修改时间',
   `del` int(11) DEFAULT NULL COMMENT '逻辑删除标志 1删除',
   PRIMARY KEY (`id`) 
-) ;
+) AUTO_INCREMENT = 1;
 
 -- ----------------------------
 -- Table structure for resolve_rule
@@ -61,19 +61,16 @@ CREATE TABLE `resolve_rule`  (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `domain_name` varchar(255) DEFAULT NULL COMMENT '域名',
   `url_pattern` varchar(255) DEFAULT NULL COMMENT 'url 匹配模式',
-  `content_type` int(11) DEFAULT NULL COMMENT '文本类型 1html 2json',
-  `parse_type` int(11) DEFAULT NULL COMMENT '1-css、2-re、3-xpath、4-json key',
+  `parse_type` int(11) DEFAULT NULL COMMENT '1-css、2-re、3-xpath',
   `value_type` int(11) DEFAULT NULL COMMENT '1-属性 2-值',
-  `attr_key` varchar(255) DEFAULT NULL COMMENT '属性key',
-  `only_one` int(11) DEFAULT NULL COMMENT '选择器的结果是一个对象  1 是  0否',
+  `rule` varchar(255) DEFAULT NULL COMMENT '解析规则',
   `url_direct_request` int(11) DEFAULT NULL COMMENT '当值为url时，是否直接请求 1是 2否',
   `bind_request` int(11) DEFAULT NULL COMMENT '当再次请求值url时，是否将当前url加入refer',
-  `file_direct_download` int(11) DEFAULT NULL COMMENT '当值为file url时，是否直接下载  1是 2否',
   `create_time` int(11) DEFAULT NULL COMMENT '创建时间',
   `modify_time` int(11) DEFAULT NULL COMMENT '修改时间',
   `del` int(11) DEFAULT NULL COMMENT '逻辑删除标志 1删除 ',
   PRIMARY KEY (`id`) 
-) ;
+) AUTO_INCREMENT = 1;
 
 -- ----------------------------
 -- Table structure for task
@@ -98,7 +95,7 @@ CREATE TABLE `task`  (
   `end_time` int(11) DEFAULT NULL COMMENT '任务完成时间',
   `del` int(11) DEFAULT NULL COMMENT '逻辑删除 1删除',
   PRIMARY KEY (`id`) 
-) ;
+) AUTO_INCREMENT = 1;
 
 -- ----------------------------
 -- Table structure for task_model
@@ -110,12 +107,12 @@ CREATE TABLE `task_model`  (
   `domain_name` varchar(255) DEFAULT NULL COMMENT '域名',
   `executeTimes` int(11) DEFAULT NULL COMMENT '累计执行次数',
   `enable` int(11) DEFAULT NULL COMMENT '是否开启',
-  `task_type` int(11) DEFAULT NULL COMMENT '任务类型 1定时任务 2立即任务 3子任务',
-  `schedule_value` varchar(255) DEFAULT NULL COMMENT '定时任务 调度值',
+  `task_type` int(11) DEFAULT NULL COMMENT '任务类型 1定时任务 2立即任务 ',
   `childDepth` int(11) DEFAULT NULL COMMENT '子任务递归深度 最深',
   `create_time` int(11) DEFAULT NULL COMMENT '创建时间',
   `modify_time` int(11) DEFAULT NULL COMMENT '修改时间',
   `del` int(11) DEFAULT NULL COMMENT '逻辑删除',
   PRIMARY KEY (`id`) 
-) ;
+) AUTO_INCREMENT = 1;
+
 SET FOREIGN_KEY_CHECKS = 1;

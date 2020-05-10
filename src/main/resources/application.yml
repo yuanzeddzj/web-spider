@@ -26,4 +26,4 @@ spring:
       connection-timeout: 30000
       connection-test-query: SELECT 1
 server:
-  port: 8090
+  port: 80
