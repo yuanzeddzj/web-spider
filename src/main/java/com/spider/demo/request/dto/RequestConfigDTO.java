@@ -1,27 +1,21 @@
 package com.spider.demo.request.dto;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableLogic;
-import com.baomidou.mybatisplus.annotation.TableName;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.ToString;
-import lombok.experimental.Accessors;
-
+import com.spider.demo.bean.PageBean;
 import java.io.Serializable;
+import lombok.Data;
+import lombok.ToString;
 
 /**
  * <p>
- * 
+ *
  * </p>
  *
- * @author 编程是一种艺术,code by zeng shang xing
+ * @author 编程是一种艺术, code by zeng shang xing
  * @since 2020-05-07
  */
 @Data
 @ToString
-public class RequestConfigDTO implements Serializable {
+public class RequestConfigDTO extends PageBean implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

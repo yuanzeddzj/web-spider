@@ -1,29 +1,25 @@
 package com.spider.demo.request.dto;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableLogic;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.spider.demo.bean.PageBean;
+import java.io.Serializable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
-import lombok.experimental.Accessors;
-
-import java.io.Serializable;
 
 /**
  * <p>
- * 
+ *
  * </p>
  *
- * @author 编程是一种艺术,code by zeng shang xing
+ * @author 编程是一种艺术, code by zeng shang xing
  * @since 2020-05-07
  */
+@EqualsAndHashCode(callSuper = true)
 @Data
 @ToString
-public class AppContextDTO implements Serializable {
+public class AppContextDTO extends PageBean implements Serializable {
 
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = -3516803112842708538L;
 
     private Integer id;
 
@@ -45,17 +41,17 @@ public class AppContextDTO implements Serializable {
     /**
      * 是否开启代理  0不开启  1从多个中选择一个  2启用代理池
      */
-    private Integer openProxy;
+    private String proxyValue;
 
     /**
      * 是否开启cookie  0不开启  1从多个中选择一个  2启用cookie池
      */
-    private Integer openCookie;
+    private String cookieValue;
 
     /**
      * 是否开启token  0不开启  1从多个中选择一个  2启用token池
      */
-    private Integer openToken;
+    private String tokenValue;
 
     /**
      * 字符编码方式
@@ -81,5 +77,16 @@ public class AppContextDTO implements Serializable {
      * 解码类型 0不启用 1gzip解码
      */
     private Integer decodeType;
+
+    /**
+     * 创建时间
+     */
+    private Integer createTime;
+
+    /**
+     * 修改时间
+     */
+    private Integer modifyTime;
+
 
 }

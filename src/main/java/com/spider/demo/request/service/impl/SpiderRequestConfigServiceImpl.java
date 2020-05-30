@@ -1,20 +1,22 @@
 package com.spider.demo.request.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.spider.demo.enums.ExceptionEnum;
 import com.spider.demo.exception.CustomException;
 import com.spider.demo.mybatis.entity.RequestConfig;
-import com.spider.demo.request.dto.RequestConfigDTO;
-import com.spider.demo.util.URLUtil;
 import com.spider.demo.mybatis.mapper.RequestConfigMapper;
+import com.spider.demo.request.dto.RequestConfigDTO;
 import com.spider.demo.request.service.SpiderRequestConfigService;
+import com.spider.demo.util.TimeStampUtil;
+import com.spider.demo.util.URLUtil;
+import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.AntPathMatcher;
-
-import java.util.List;
-import java.util.stream.Collectors;
+import org.springframework.util.StringUtils;
 
 /**
  * <p>
@@ -27,18 +29,18 @@ import java.util.stream.Collectors;
 @Service
 public class SpiderRequestConfigServiceImpl extends ServiceImpl<RequestConfigMapper, RequestConfig> implements
         SpiderRequestConfigService {
+
     private final AntPathMatcher path = new AntPathMatcher();
 
     @Override
-    public List<RequestConfigDTO> list(RequestConfigDTO requestContextDTO) throws CustomException {
-        List<RequestConfig> requestConfigList = this.list(new QueryWrapper<RequestConfig>()
-                .eq(requestContextDTO.getId() != null, "id", requestContextDTO.getId()));
+    public IPage<RequestConfig> list(RequestConfigDTO queryParams) throws CustomException {
+        IPage<RequestConfig> page = new Page<>(queryParams.getCurPage(), queryParams.getPageSize());
+        return this.page(page, new QueryWrapper<RequestConfig>()
+                .eq(!StringUtils.isEmpty(queryParams.getDomainName()), "domain_name", queryParams.getDomainName())
+                .like(!StringUtils.isEmpty(queryParams.getUrlPattern()), "url_pattern",
+                        "%" + queryParams.getUrlPattern() + "%")
+        );
 
-        return requestConfigList.parallelStream().map(requestConfig -> {
-            RequestConfigDTO dto = new RequestConfigDTO();
-            BeanUtils.copyProperties(requestConfig, dto);
-            return dto;
-        }).collect(Collectors.toList());
     }
 
     @Override
@@ -46,15 +48,16 @@ public class SpiderRequestConfigServiceImpl extends ServiceImpl<RequestConfigMap
         this.removeById(id);
     }
 
-    @Override
-    public void update(RequestConfigDTO requestContextDTO) throws CustomException {
-        this.updateById(convert(requestContextDTO));
-    }
 
     @Override
-    public Integer add(RequestConfigDTO requestContextDTO) throws CustomException {
+    public Integer save(RequestConfigDTO requestContextDTO) throws CustomException {
         RequestConfig requestConfig = convert(requestContextDTO);
-        this.save(requestConfig);
+        if (requestConfig.getId() == null) {
+            requestConfig.setDel(0);
+            requestConfig.setCreateTime(TimeStampUtil.getNow());
+        }
+        requestConfig.setModifyTime(TimeStampUtil.getNow());
+        this.saveOrUpdate(requestConfig);
         return requestConfig.getId();
     }
 
@@ -78,9 +81,12 @@ public class SpiderRequestConfigServiceImpl extends ServiceImpl<RequestConfigMap
 
         List<RequestConfig> requestConfigs = this.list(new QueryWrapper<RequestConfig>()
                 .eq("domain_name", host));
-
+        String urlPath = requestUrl.replace("http://", "")
+                .replace("https://", "")
+                .replace(host, "");
         for (RequestConfig rc : requestConfigs) {
-            if (path.match(rc.getUrlPattern(), requestUrl)) {
+
+            if (path.match(rc.getUrlPattern(), urlPath)) {
                 RequestConfigDTO dto = new RequestConfigDTO();
                 BeanUtils.copyProperties(rc, dto);
                 return dto;

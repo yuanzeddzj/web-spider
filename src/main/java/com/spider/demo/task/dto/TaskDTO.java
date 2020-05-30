@@ -1,27 +1,23 @@
 package com.spider.demo.task.dto;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableLogic;
+import com.spider.demo.bean.PageBean;
+import java.io.Serializable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
-import lombok.experimental.Accessors;
-
-import java.io.Serializable;
 
 /**
  * <p>
- * 
+ *
  * </p>
  *
- * @author 编程是一种艺术,code by zeng shang xing
+ * @author 编程是一种艺术, code by zeng shang xing
  * @since 2020-05-07
  */
+@EqualsAndHashCode(callSuper = true)
 @Data
 @ToString
-public class TaskDTO implements Serializable {
+public class TaskDTO extends PageBean implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

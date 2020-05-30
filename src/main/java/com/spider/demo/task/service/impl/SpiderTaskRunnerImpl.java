@@ -10,13 +10,18 @@ import com.spider.demo.parse.service.SpiderResolveService;
 import com.spider.demo.request.dto.RequestConfigDTO;
 import com.spider.demo.request.service.SpiderHttpService;
 import com.spider.demo.request.service.SpiderRequestConfigService;
-import com.spider.demo.task.service.SpiderTaskRunner;
 import com.spider.demo.task.service.SpiderTaskModelService;
+import com.spider.demo.task.service.SpiderTaskRunner;
 import com.spider.demo.task.service.SpiderTaskService;
-import com.spider.demo.util.*;
-
-import java.util.*;
-
+import com.spider.demo.util.HtmlUrlUtil;
+import com.spider.demo.util.JsonUtil;
+import com.spider.demo.util.TimeStampUtil;
+import com.spider.demo.util.UuidUtil;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpMethod;
 import org.springframework.scheduling.annotation.Async;
@@ -49,7 +54,10 @@ public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
     SpiderResolveRuleService resolveRuleService;
 
 
-    public SpiderTaskRunnerImpl(SpiderTaskModelService taskModelService, SpiderTaskService taskService, SpiderRequestConfigService requestConfigService, SpiderResolveRuleService resolveRuleService, SpiderHttpService spiderHttpService, SpiderResolveService spiderResolveService, SpiderTaskService spiderTaskService, SpiderTaskModelServiceImpl spiderTaskModelService) {
+    public SpiderTaskRunnerImpl(SpiderTaskModelService taskModelService, SpiderTaskService taskService,
+            SpiderRequestConfigService requestConfigService, SpiderResolveRuleService resolveRuleService,
+            SpiderHttpService spiderHttpService, SpiderResolveService spiderResolveService,
+            SpiderTaskService spiderTaskService, SpiderTaskModelServiceImpl spiderTaskModelService) {
         this.taskModelService = taskModelService;
         this.taskService = taskService;
         this.requestConfigService = requestConfigService;
@@ -81,9 +89,10 @@ public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
     /**
      * 执行完一次等待一分钟
      */
-    @Scheduled(fixedDelay = 1000 * 10)
+    @Override
+    @Scheduled(fixedDelay = 1000 * 10 * 6 * 5 * 2)
     public void failTask() {
-        log.info("失败任务扫描重试 开始执行第:" + (failTaskCount++) + "次   " + TimeStampUtil.date2String(new Date()));
+        log.info("失败任务扫描重试 开始执行第" + (failTaskCount) + "次   " + TimeStampUtil.date2String(new Date()));
         // 扫描任务
         List<Integer> ids = new ArrayList<>();
         ids.add(-1);
@@ -95,15 +104,16 @@ public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
             TaskModel taskModel = spiderTaskModelService.getById(task.getTaskModelId());
             retryRun(task, taskModel);
         }
-        log.info("失败任务扫描重试 结束执行第:" + (failTaskCount++) + "次   " + TimeStampUtil.date2String(new Date()));
+        log.info("失败任务扫描重试 结束执行第" + (failTaskCount++) + "次   " + TimeStampUtil.date2String(new Date()));
     }
 
     /**
      * 执行完一次等待一分钟  定时任务
      */
-    @Scheduled(fixedDelay = 1000 * 10)
+    @Override
+    @Scheduled(fixedDelay = 1000 * 10 * 6 * 5)
     public void scheduleTask() {
-        log.info("定时任务扫描执行 开始执行第:" + (scheduleTaskCount++) + "次   " + TimeStampUtil.date2String(new Date()));
+        log.info("定时任务扫描执行 开始执行第" + (scheduleTaskCount) + "次   " + TimeStampUtil.date2String(new Date()));
         // 扫描任务
         List<TaskModel> taskModels = spiderTaskModelService.list(
                 new QueryWrapper<TaskModel>().eq("task_type", 1)
@@ -111,12 +121,11 @@ public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
         for (TaskModel taskModel : taskModels) {
             scheduleTask(taskModel);
         }
-        log.info("定时任务扫描执行 结束执行第:" + (scheduleTaskCount++) + "次   " + TimeStampUtil.date2String(new Date()));
+        log.info("定时任务扫描执行 结束执行第" + (scheduleTaskCount++) + "次   " + TimeStampUtil.date2String(new Date()));
     }
 
     /**
-     * 任务状态  -1失败 0未开始  1完成
-     * 任务执行核心逻辑
+     * 任务状态  -1失败 0未开始  1完成 任务执行核心逻辑
      *
      * @param task 任务
      */
@@ -125,7 +134,6 @@ public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
         //正在进行中 1
         task.setStatus(1);
         taskService.updateById(task);
-
 
         try {
             //等待
@@ -265,6 +273,8 @@ public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
         task.setStatus(0);
         task.setTaskModelId(taskModel.getId());
         task.setUrl(taskModel.getUrl());
+        task.setErrorMsg("");
+        task.setDel(0);
         taskService.add(task);
         return task;
     }
@@ -291,6 +301,8 @@ public class SpiderTaskRunnerImpl implements SpiderTaskRunner {
         child.setStatus(0);
         child.setTaskModelId(parent.getTaskModelId());
         child.setUrl(childUrl);
+        child.setErrorMsg("");
+        child.setDel(0);
         taskService.add(child);
         return child;
     }

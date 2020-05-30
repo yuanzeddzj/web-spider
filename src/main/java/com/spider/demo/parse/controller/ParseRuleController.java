@@ -1,8 +1,10 @@
 package com.spider.demo.parse.controller;
 
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.spider.demo.bean.SpiderResponse;
 import com.spider.demo.exception.CustomException;
+import com.spider.demo.mybatis.entity.ResolveRule;
 import com.spider.demo.parse.dto.ResolveRuleDTO;
 import com.spider.demo.parse.service.SpiderResolveRuleService;
 import com.spider.demo.util.ResponseUtil;
@@ -40,8 +42,8 @@ public class ParseRuleController {
      * @throws CustomException 异常信息
      */
     @GetMapping("/list")
-    SpiderResponse list(@RequestBody ResolveRuleDTO resolveRuleDTO) throws CustomException {
-        return ResponseUtil.okRes(parseRuleService.list(resolveRuleDTO));
+    IPage<ResolveRule> list(ResolveRuleDTO resolveRuleDTO) throws CustomException {
+        return parseRuleService.list(resolveRuleDTO);
     }
 
     /**
@@ -56,26 +58,15 @@ public class ParseRuleController {
     }
 
     /**
-     * 通过dto更新
-     *
-     * @param resolveRuleDTO 实体数据
-     * @throws CustomException 异常信息
-     */
-    @PostMapping("/update")
-    void update(@RequestBody ResolveRuleDTO resolveRuleDTO) throws CustomException {
-        parseRuleService.update(resolveRuleDTO);
-    }
-
-    /**
      * 添加实体
      *
      * @param resolveRuleDTO 实体数据
      * @return 主键
      * @throws CustomException 异常信息
      */
-    @PostMapping("/add")
+    @PostMapping("/save")
     SpiderResponse add(@RequestBody ResolveRuleDTO resolveRuleDTO) throws CustomException {
-        return ResponseUtil.okRes(parseRuleService.add(resolveRuleDTO));
+        return ResponseUtil.okRes(parseRuleService.save(resolveRuleDTO));
     }
 
 }

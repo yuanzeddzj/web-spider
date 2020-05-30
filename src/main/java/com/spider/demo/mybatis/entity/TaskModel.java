@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
-import com.baomidou.mybatisplus.annotation.TableField;
 import java.io.Serializable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,7 +15,7 @@ import lombok.experimental.Accessors;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-09
+ * @since 2020-05-27
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -42,7 +41,6 @@ public class TaskModel implements Serializable {
     /**
      * 累计执行次数
      */
-    @TableField("executeTimes")
     private Integer executeTimes;
 
     /**
@@ -51,14 +49,13 @@ public class TaskModel implements Serializable {
     private Integer enable;
 
     /**
-     * 任务类型 1定时任务 2立即任务 3子任务
+     * 任务类型 1定时任务 2立即任务 
      */
     private Integer taskType;
 
     /**
      * 子任务递归深度 最深
      */
-    @TableField("childDepth")
     private Integer childDepth;
 
     /**

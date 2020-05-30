@@ -1,30 +1,24 @@
 package com.spider.demo.parse.dto;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableLogic;
-import com.baomidou.mybatisplus.annotation.TableName;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.ToString;
-import lombok.experimental.Accessors;
-
+import com.spider.demo.bean.PageBean;
 import java.io.Serializable;
+import lombok.Data;
+import lombok.ToString;
 
 /**
  * <p>
- * 
+ *
  * </p>
  *
- * @author 编程是一种艺术,code by zeng shang xing
+ * @author 编程是一种艺术, code by zeng shang xing
  * @since 2020-05-07
  */
 @Data
 @ToString
-public class ResolveRuleDTO implements Serializable {
+public class ResolveRuleDTO extends PageBean implements Serializable {
 
-    private static final long serialVersionUID = 1L;
 
+    private static final long serialVersionUID = 4027031447897605478L;
     private Integer id;
 
     /**
@@ -51,6 +45,10 @@ public class ResolveRuleDTO implements Serializable {
      * 解析规则
      */
     private String rule;
+    /**
+     * 属性key
+     */
+    private String attrKey;
 
     /**
      * 当值为url时，是否直接请求 1是 2否

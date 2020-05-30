@@ -6,10 +6,12 @@ import com.spider.demo.exception.CustomException;
 import com.spider.demo.request.dto.AppContextDTO;
 import com.spider.demo.request.service.SpiderAppContextService;
 import com.spider.demo.util.ResponseUtil;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  * <p>
@@ -39,7 +41,7 @@ public class AppContextController {
      * @throws CustomException 异常信息
      */
     @GetMapping("/list")
-    SpiderResponse list(@RequestBody AppContextDTO appContextDTO) throws CustomException {
+    SpiderResponse list(AppContextDTO appContextDTO) throws CustomException {
         return ResponseUtil.okRes(appContextService.list(appContextDTO));
     }
 
@@ -51,20 +53,9 @@ public class AppContextController {
      */
     @GetMapping("/delete/{id}")
     void delete(@PathVariable("id") Integer id) throws CustomException {
-
         appContextService.delete(id);
     }
 
-    /**
-     * 通过dto更新 AppContextDTO
-     *
-     * @param appContextDTO 实体数据
-     * @throws CustomException 异常信息
-     */
-    @PostMapping("/update")
-    void update(@RequestBody AppContextDTO appContextDTO) throws CustomException {
-        appContextService.update(appContextDTO);
-    }
 
     /**
      * 添加实体
@@ -73,10 +64,9 @@ public class AppContextController {
      * @return 主键
      * @throws CustomException 异常信息
      */
-    @PostMapping("/add")
-    SpiderResponse add(@RequestBody AppContextDTO appContextDTO) throws CustomException {
-        return ResponseUtil.okRes(appContextService.add(appContextDTO));
+    @PostMapping("/save")
+    SpiderResponse save(@RequestBody AppContextDTO appContextDTO) throws CustomException {
+        return ResponseUtil.okRes(appContextService.save(appContextDTO));
     }
-
 
 }

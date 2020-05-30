@@ -1,11 +1,10 @@
 package com.spider.demo.request.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.spider.demo.exception.CustomException;
 import com.spider.demo.mybatis.entity.RequestConfig;
-
 import com.spider.demo.request.dto.RequestConfigDTO;
-import java.util.List;
 
 /**
  * <p>
@@ -24,7 +23,7 @@ public interface SpiderRequestConfigService extends IService<RequestConfig> {
      * @return requestContextDTO列表
      * @throws CustomException 异常信息
      */
-    List<RequestConfigDTO> list(RequestConfigDTO requestContextDTO) throws CustomException;
+    IPage<RequestConfig> list(RequestConfigDTO requestContextDTO) throws CustomException;
 
     /**
      * 通过主键删除
@@ -34,25 +33,19 @@ public interface SpiderRequestConfigService extends IService<RequestConfig> {
      */
     void delete(Integer id) throws CustomException;
 
-    /**
-     * 通过dto更新 RequestConfigDTO
-     *
-     * @param requestContextDTO 实体数据
-     * @throws CustomException 异常信息
-     */
-    void update(RequestConfigDTO requestContextDTO) throws CustomException;
 
     /**
      * 添加实体
      *
      * @param requestContextDTO 实体数据
-     * @throws CustomException 异常信息
      * @return 主键
+     * @throws CustomException 异常信息
      */
-    Integer add(RequestConfigDTO requestContextDTO) throws CustomException;
+    Integer save(RequestConfigDTO requestContextDTO) throws CustomException;
 
     /**
      * 根据链接得到配置对象
+     *
      * @param url 请求链接
      * @return 配置对象
      * @throws CustomException 异常信息

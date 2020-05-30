@@ -9,6 +9,13 @@ import com.spider.demo.bean.SpiderResponse;
  */
 public class ResponseUtil {
 
+    public static SpiderResponse res(String msg, Object data) {
+        SpiderResponse response = new SpiderResponse();
+        response.setData(data);
+        response.setMsg(msg);
+        response.setStatus(SpiderResponse.OK);
+        return response;
+    }
 
     public static SpiderResponse failRes(String msg) {
         SpiderResponse response = new SpiderResponse();

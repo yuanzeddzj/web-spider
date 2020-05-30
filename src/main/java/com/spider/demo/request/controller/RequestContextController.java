@@ -1,12 +1,13 @@
 package com.spider.demo.request.controller;
 
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.spider.demo.bean.SpiderResponse;
 import com.spider.demo.exception.CustomException;
+import com.spider.demo.mybatis.entity.RequestConfig;
 import com.spider.demo.request.dto.RequestConfigDTO;
 import com.spider.demo.request.service.SpiderRequestConfigService;
 import com.spider.demo.util.ResponseUtil;
-import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,6 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/v1/api/request")
 public class RequestContextController {
+
     final SpiderRequestConfigService requestContextService;
 
     @Autowired
@@ -41,7 +43,7 @@ public class RequestContextController {
      * @throws CustomException 异常信息
      */
     @GetMapping("/list")
-    List<RequestConfigDTO> list(@RequestBody RequestConfigDTO requestContextDTO) throws CustomException {
+    IPage<RequestConfig> list(RequestConfigDTO requestContextDTO) throws CustomException {
         return requestContextService.list(requestContextDTO);
     }
 
@@ -56,16 +58,6 @@ public class RequestContextController {
         requestContextService.delete(id);
     }
 
-    /**
-     * 通过dto更新 RequestConfigDTO
-     *
-     * @param requestContextDTO 实体数据
-     * @throws CustomException 异常信息
-     */
-    @PostMapping("/update")
-    void update(@RequestBody RequestConfigDTO requestContextDTO) throws CustomException {
-        requestContextService.update(requestContextDTO);
-    }
 
     /**
      * 添加实体
@@ -73,9 +65,9 @@ public class RequestContextController {
      * @param requestContextDTO 实体数据
      * @throws CustomException 异常信息
      */
-    @PostMapping("/add")
+    @PostMapping("/save")
     SpiderResponse add(@RequestBody RequestConfigDTO requestContextDTO) throws CustomException {
-        Integer primaryKey = requestContextService.add(requestContextDTO);
+        Integer primaryKey = requestContextService.save(requestContextDTO);
         return ResponseUtil.okRes(primaryKey);
     }
 }

@@ -3,7 +3,6 @@ package com.spider.demo.mybatis.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
-import com.baomidou.mybatisplus.annotation.TableField;
 import java.io.Serializable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -15,7 +14,7 @@ import lombok.experimental.Accessors;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-09
+ * @since 2020-05-27
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -30,7 +29,6 @@ public class Task implements Serializable {
     /**
      * 任务模型id
      */
-    @TableField("taskModelId")
     private Integer taskModelId;
 
     /**

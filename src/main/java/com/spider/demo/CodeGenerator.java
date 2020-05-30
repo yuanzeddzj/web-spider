@@ -3,17 +3,20 @@ package com.spider.demo;
 import com.baomidou.mybatisplus.core.toolkit.StringPool;
 import com.baomidou.mybatisplus.generator.AutoGenerator;
 import com.baomidou.mybatisplus.generator.InjectionConfig;
-import com.baomidou.mybatisplus.generator.config.*;
+import com.baomidou.mybatisplus.generator.config.DataSourceConfig;
+import com.baomidou.mybatisplus.generator.config.FileOutConfig;
+import com.baomidou.mybatisplus.generator.config.GlobalConfig;
+import com.baomidou.mybatisplus.generator.config.PackageConfig;
+import com.baomidou.mybatisplus.generator.config.StrategyConfig;
+import com.baomidou.mybatisplus.generator.config.TemplateConfig;
 import com.baomidou.mybatisplus.generator.config.po.TableInfo;
 import com.baomidou.mybatisplus.generator.config.rules.NamingStrategy;
 import com.baomidou.mybatisplus.generator.engine.FreemarkerTemplateEngine;
-
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * @author zengsx
- * 代码生成器，生成模板代码
+ * @author zengsx 代码生成器，生成模板代码
  */
 public class CodeGenerator {
 
@@ -31,9 +34,7 @@ public class CodeGenerator {
         tables.add("task");
         tables.add("request_config");
         tables.add("app_context");
-        tables.add("auth_value");
         generate(tables, "com.spider.demo.mybatis");
-
     }
 
     public static void generate(List<String> tables, String basePackage) {

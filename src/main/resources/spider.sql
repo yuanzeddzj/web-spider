@@ -5,9 +5,9 @@ CREATE TABLE `app_context`  (
   `domain_name` varchar(255) DEFAULT NULL COMMENT '域名',
   `description` varchar(255) DEFAULT NULL COMMENT '网站描述',
   `enable` int(11) DEFAULT NULL COMMENT '是否启用 1启用',
-  `open_proxy` int(11) DEFAULT NULL COMMENT '是否开启代理  0不开启  1从多个中选择一个  2启用代理池',
-  `open_cookie` int(11) DEFAULT NULL COMMENT '是否开启cookie  0不开启  1从多个中选择一个  2启用cookie池',
-  `open_token` int(11) DEFAULT NULL COMMENT '是否开启token  0不开启  1从多个中选择一个  2启用token池',
+  `proxy_value` varchar(255) DEFAULT NULL COMMENT '是否开启代理  0不开启  1从多个中选择一个  2启用代理池',
+  `cookie_value` varchar(255) DEFAULT NULL COMMENT '是否开启cookie  0不开启  1从多个中选择一个  2启用cookie池',
+  `token_value` varchar(255) DEFAULT NULL COMMENT '是否开启token  0不开启  1从多个中选择一个  2启用token池',
   `html_encoding` varchar(20) DEFAULT NULL COMMENT '字符编码方式',
   `delay_time` bigint(255) DEFAULT NULL COMMENT '请求时延',
   `retry_times` int(11) DEFAULT NULL COMMENT '重试次数',
@@ -16,28 +16,10 @@ CREATE TABLE `app_context`  (
   `create_time` int(10) DEFAULT NULL COMMENT '创建时间',
   `modify_time` int(10) DEFAULT NULL COMMENT '修改时间',
   `del` int(11) DEFAULT NULL COMMENT '逻辑删除标志 1删除',
-  PRIMARY KEY (`id`) 
-) AUTO_INCREMENT = 1;
+  PRIMARY KEY (`id`) USING BTREE
+) AUTO_INCREMENT = 5;
 
--- ----------------------------
--- Table structure for auth_value
--- ----------------------------
-DROP TABLE IF EXISTS `auth_value`;
-CREATE TABLE `auth_value`  (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `domain_name` varchar(255) DEFAULT NULL COMMENT '域名',
-  `value` varchar(255) DEFAULT NULL COMMENT 'token值 或者 cookie值',
-  `auth_type` int(11) DEFAULT NULL COMMENT '1 cookie  2 token',
-  `enable` int(11) DEFAULT NULL COMMENT '是否启用 1是',
-  `create_time` int(11) DEFAULT NULL,
-  `modify_time` int(11) DEFAULT NULL,
-  `del` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`) 
-) AUTO_INCREMENT = 1;
 
--- ----------------------------
--- Table structure for request_config
--- ----------------------------
 DROP TABLE IF EXISTS `request_config`;
 CREATE TABLE `request_config`  (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -50,12 +32,10 @@ CREATE TABLE `request_config`  (
   `create_time` int(11) DEFAULT NULL COMMENT '创建时间',
   `modify_time` int(11) DEFAULT NULL COMMENT '修改时间',
   `del` int(11) DEFAULT NULL COMMENT '逻辑删除标志 1删除',
-  PRIMARY KEY (`id`) 
-) AUTO_INCREMENT = 1;
+  PRIMARY KEY (`id`) USING BTREE
+) AUTO_INCREMENT = 7;
 
--- ----------------------------
--- Table structure for resolve_rule
--- ----------------------------
+
 DROP TABLE IF EXISTS `resolve_rule`;
 CREATE TABLE `resolve_rule`  (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -64,21 +44,20 @@ CREATE TABLE `resolve_rule`  (
   `parse_type` int(11) DEFAULT NULL COMMENT '1-css、2-re、3-xpath',
   `value_type` int(11) DEFAULT NULL COMMENT '1-属性 2-值',
   `rule` varchar(255) DEFAULT NULL COMMENT '解析规则',
+  `attr_key` varchar(255) DEFAULT NULL COMMENT '属性key',
   `url_direct_request` int(11) DEFAULT NULL COMMENT '当值为url时，是否直接请求 1是 2否',
   `bind_request` int(11) DEFAULT NULL COMMENT '当再次请求值url时，是否将当前url加入refer',
   `create_time` int(11) DEFAULT NULL COMMENT '创建时间',
   `modify_time` int(11) DEFAULT NULL COMMENT '修改时间',
   `del` int(11) DEFAULT NULL COMMENT '逻辑删除标志 1删除 ',
-  PRIMARY KEY (`id`) 
-) AUTO_INCREMENT = 1;
+  PRIMARY KEY (`id`) USING BTREE
+) AUTO_INCREMENT = 6;
 
--- ----------------------------
--- Table structure for task
--- ----------------------------
+
 DROP TABLE IF EXISTS `task`;
 CREATE TABLE `task`  (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `taskModelId` int(11) DEFAULT NULL COMMENT '任务模型id',
+  `task_model_id` int(11) DEFAULT NULL COMMENT '任务模型id',
   `parent_id` int(11) DEFAULT NULL COMMENT '如果是子任务，则具有父任务id',
   `url` varchar(255) DEFAULT NULL COMMENT '链接',
   `instance_id` varchar(50) DEFAULT NULL COMMENT '实例 id  uuid',
@@ -94,25 +73,23 @@ CREATE TABLE `task`  (
   `start_time` int(11) DEFAULT NULL COMMENT '任务开始时间',
   `end_time` int(11) DEFAULT NULL COMMENT '任务完成时间',
   `del` int(11) DEFAULT NULL COMMENT '逻辑删除 1删除',
-  PRIMARY KEY (`id`) 
-) AUTO_INCREMENT = 1;
+  PRIMARY KEY (`id`) USING BTREE
+) AUTO_INCREMENT = 413;
 
--- ----------------------------
--- Table structure for task_model
--- ----------------------------
+
 DROP TABLE IF EXISTS `task_model`;
 CREATE TABLE `task_model`  (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `url` varchar(255) DEFAULT NULL COMMENT '链接',
   `domain_name` varchar(255) DEFAULT NULL COMMENT '域名',
-  `executeTimes` int(11) DEFAULT NULL COMMENT '累计执行次数',
+  `execute_times` int(11) DEFAULT NULL COMMENT '累计执行次数',
   `enable` int(11) DEFAULT NULL COMMENT '是否开启',
   `task_type` int(11) DEFAULT NULL COMMENT '任务类型 1定时任务 2立即任务 ',
-  `childDepth` int(11) DEFAULT NULL COMMENT '子任务递归深度 最深',
+  `child_depth` int(11) DEFAULT NULL COMMENT '子任务递归深度 最深',
   `create_time` int(11) DEFAULT NULL COMMENT '创建时间',
   `modify_time` int(11) DEFAULT NULL COMMENT '修改时间',
   `del` int(11) DEFAULT NULL COMMENT '逻辑删除',
-  PRIMARY KEY (`id`) 
-) AUTO_INCREMENT = 1;
+  PRIMARY KEY (`id`) USING BTREE
+) AUTO_INCREMENT = 2;
 
-SET FOREIGN_KEY_CHECKS = 1;
+

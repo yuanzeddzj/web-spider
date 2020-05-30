@@ -15,7 +15,7 @@ import lombok.experimental.Accessors;
  * </p>
  *
  * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-09
+ * @since 2020-05-27
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -46,17 +46,17 @@ public class AppContext implements Serializable {
     /**
      * 是否开启代理  0不开启  1从多个中选择一个  2启用代理池
      */
-    private Integer openProxy;
+    private String proxyValue;
 
     /**
      * 是否开启cookie  0不开启  1从多个中选择一个  2启用cookie池
      */
-    private Integer openCookie;
+    private String cookieValue;
 
     /**
      * 是否开启token  0不开启  1从多个中选择一个  2启用token池
      */
-    private Integer openToken;
+    private String tokenValue;
 
     /**
      * 字符编码方式

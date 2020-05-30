@@ -14,6 +14,9 @@ import com.spider.demo.mybatis.entity.TaskModel;
  **/
 public interface SpiderTaskRunner {
 
+    void failTask();
+
+    void scheduleTask();
 
     /**
      * 定时任务执行方法
@@ -32,7 +35,8 @@ public interface SpiderTaskRunner {
 
     /**
      * 用户重新执行任务
-     * @param task 任务
+     *
+     * @param task      任务
      * @param taskModel 任务模型
      */
     void userRetryTask(Task task, TaskModel taskModel);

@@ -1,9 +1,9 @@
 package com.spider.demo.mybatis.entity;
 
-import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
+import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -11,11 +11,11 @@ import lombok.experimental.Accessors;
 
 /**
  * <p>
- * 
+ *
  * </p>
  *
- * @author 编程是一种艺术,code by zeng shang xing
- * @since 2020-05-09
+ * @author 编程是一种艺术, code by zeng shang xing
+ * @since 2020-05-27
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -23,8 +23,8 @@ import lombok.experimental.Accessors;
 @TableName("resolve_rule")
 public class ResolveRule implements Serializable {
 
-    private static final long serialVersionUID = 1L;
 
+    private static final long serialVersionUID = -685998141991258749L;
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
@@ -54,6 +54,11 @@ public class ResolveRule implements Serializable {
     private String rule;
 
     /**
+     * 属性key
+     */
+    private String attrKey;
+
+    /**
      * 当值为url时，是否直接请求 1是 2否
      */
     private Integer urlDirectRequest;
@@ -74,7 +79,7 @@ public class ResolveRule implements Serializable {
     private Integer modifyTime;
 
     /**
-     * 逻辑删除标志 1删除 
+     * 逻辑删除标志 1删除
      */
     @TableLogic
     private Integer del;

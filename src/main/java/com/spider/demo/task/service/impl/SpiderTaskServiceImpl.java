@@ -1,18 +1,17 @@
 package com.spider.demo.task.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.spider.demo.exception.CustomException;
-import com.spider.demo.mybatis.entity.AppContext;
 import com.spider.demo.mybatis.entity.Task;
 import com.spider.demo.mybatis.mapper.TaskMapper;
-import com.spider.demo.request.dto.AppContextDTO;
 import com.spider.demo.task.dto.TaskDTO;
 import com.spider.demo.task.service.SpiderTaskService;
-
-import java.util.List;
-
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 /**
  * <pre>
@@ -30,13 +29,16 @@ public class SpiderTaskServiceImpl extends ServiceImpl<TaskMapper, Task> impleme
     /**
      * 根据参数查询 taskDTO
      *
-     * @param taskDTO 查询参数
+     * @param queryParams 查询参数
      * @return 列表
      * @throws CustomException 异常信息
      */
     @Override
-    public List<TaskDTO> list(TaskDTO taskDTO) throws CustomException {
-        return null;
+    public IPage<Task> list(TaskDTO queryParams) throws CustomException {
+        IPage<Task> page = new Page<>(queryParams.getCurPage(), queryParams.getPageSize());
+        return page(page, new QueryWrapper<Task>()
+                .like(!StringUtils.isEmpty(queryParams.getDomainName()), "domain_name"
+                        , "%" + queryParams.getDomainName() + "%"));
     }
 
     /**

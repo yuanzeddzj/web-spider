@@ -6,10 +6,12 @@ import com.spider.demo.exception.CustomException;
 import com.spider.demo.task.dto.TaskModelDTO;
 import com.spider.demo.task.service.SpiderTaskModelService;
 import com.spider.demo.util.ResponseUtil;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  * <p>
@@ -38,7 +40,7 @@ public class TaskModelController {
      * @throws CustomException 异常信息
      */
     @GetMapping("/list")
-    SpiderResponse list(@RequestBody TaskModelDTO taskModelDTO) throws CustomException {
+    SpiderResponse list(TaskModelDTO taskModelDTO) throws CustomException {
         return ResponseUtil.okRes(taskModelService.list(taskModelDTO));
     }
 
@@ -54,25 +56,14 @@ public class TaskModelController {
     }
 
     /**
-     * 通过dto更新
-     *
-     * @param taskModelDTO 实体数据
-     * @throws CustomException 异常信息
-     */
-    @PostMapping("/update")
-    void update(@RequestBody TaskModelDTO taskModelDTO) throws CustomException {
-        taskModelService.update(taskModelDTO);
-    }
-
-    /**
      * 添加实体
      *
      * @param taskModelDTO 实体数据
      * @return 主键
      * @throws CustomException 异常信息
      */
-    @PostMapping("/add")
-    SpiderResponse add(@RequestBody TaskModelDTO taskModelDTO) throws CustomException {
-        return ResponseUtil.okRes(taskModelService.add(taskModelDTO));
+    @PostMapping("/save")
+    SpiderResponse save(@RequestBody TaskModelDTO taskModelDTO) throws CustomException {
+        return ResponseUtil.okRes(taskModelService.save(taskModelDTO));
     }
 }

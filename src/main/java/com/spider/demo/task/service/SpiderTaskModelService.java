@@ -1,20 +1,21 @@
 package com.spider.demo.task.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.spider.demo.exception.CustomException;
 import com.spider.demo.mybatis.entity.TaskModel;
 import com.spider.demo.task.dto.TaskModelDTO;
-import java.util.List;
 
 /**
  * <p>
- *  服务类
+ * 服务类
  * </p>
  *
- * @author 编程是一种艺术,code by zengshangxing
+ * @author 编程是一种艺术, code by zengshangxing
  * @since 2020-05-05
  */
 public interface SpiderTaskModelService extends IService<TaskModel> {
+
     /**
      * 根据参数查询 TaskModelDTO
      *
@@ -22,7 +23,7 @@ public interface SpiderTaskModelService extends IService<TaskModel> {
      * @return 列表
      * @throws CustomException 异常信息
      */
-    List<TaskModelDTO> list(TaskModelDTO taskModelDTO) throws CustomException;
+    IPage<TaskModel> list(TaskModelDTO taskModelDTO) throws CustomException;
 
     /**
      * 通过主键删除
@@ -44,8 +45,8 @@ public interface SpiderTaskModelService extends IService<TaskModel> {
      * 添加实体
      *
      * @param taskModelDTO 实体数据
-     * @throws CustomException 异常信息
      * @return 主键
+     * @throws CustomException 异常信息
      */
-    Integer add(TaskModelDTO taskModelDTO) throws CustomException;
+    Integer save(TaskModelDTO taskModelDTO) throws CustomException;
 }
